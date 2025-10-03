@@ -18,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.concurrent.CompletableFuture;
 
 import static net.sandek.item.SandekItems.*;
+import static net.minecraft.item.Items.*;
 
 class SandekRecipeGen extends FabricRecipeProvider {
     public SandekRecipeGen(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
@@ -308,9 +309,29 @@ class SandekRecipeGen extends FabricRecipeProvider {
 //        offerToolbench(exporter, Items.IRON_INGOT, Items.WARPED_STEM, WARPED_IRON_CRAFTING_TABLE);
 
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, SINEW, 4)
-                .input(Items.LEATHER)
+                .input(LEATHER)
                 .group("sinew")
-                .criterion("has_leather", conditionsFromItem(Items.LEATHER))
+                .criterion("has_leather", conditionsFromItem(LEATHER))
+                .offerTo(exporter);
+        offerFurnace(exporter, CLAY_BALL, CLAY_OVEN);
+        offerFurnace(exporter, TERRACOTTA, TERRACOTTA_OVEN);
+        offerFurnace(exporter, COBBLESTONE, STONE_FURNACE);
+        offerFurnace(exporter, GRANITE, GRANITE_FURNACE);
+        offerFurnace(exporter, DIORITE, DIORITE_FURNACE);
+        offerFurnace(exporter, ANDESITE, ANDESITE_FURNACE);
+        offerFurnace(exporter, NETHERRACK, NETHERRACK_FURNACE);
+        offerFurnace(exporter, COBBLED_DEEPSLATE, DEEPSLATE_FURNACE);
+        offerFurnace(exporter, OBSIDIAN, OBSIDIAN_FURNACE);
+        offerFurnace(exporter, BASALT, BASALT_FURNACE);
+    }
+
+    public static void offerFurnace(RecipeExporter exporter, ItemConvertible input, ItemConvertible output) {
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, output)
+                .input('#', input)
+                .pattern("###")
+                .pattern("# #")
+                .pattern("###")
+                .criterion("has_" + Registries.ITEM.getId(input.asItem()).getPath(), conditionsFromItem(input))
                 .offerTo(exporter);
     }
 

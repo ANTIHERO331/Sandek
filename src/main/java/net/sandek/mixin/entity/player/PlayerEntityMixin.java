@@ -107,7 +107,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/HungerManager;update(Lnet/minecraft/entity/player/PlayerEntity;)V"))
     private void sandek$tickNutritionManager(CallbackInfo ci) {
-        sandek$nutritionManager.update((PlayerEntity) (Object) this);
+//        sandek$nutritionManager.update((PlayerEntity) (Object) this);
 
         var attribute = getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
         if (attribute != null) {
