@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "sandek:block/smoker_bottom",
+    "front": "sandek:block/smoker_front",
+    "side": "sandek:block/smoker_side",
+    "top": "sandek:block/smoker_top"
+  }
+}

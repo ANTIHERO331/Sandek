@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sandek:block/stone_blasting_furnace_front_on",
+    "side": "sandek:block/stone_blasting_furnace_side",
+    "top": "sandek:block/stone_blasting_furnace_top"
+  }
+}

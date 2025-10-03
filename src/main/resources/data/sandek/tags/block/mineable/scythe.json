@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:seagrass",
+    "minecraft:tall_seagrass",
+    {
+      "id": "#minecraft:tall_flowers",
+      "required": false
+    },
+    {
+      "id": "#minecraft:crops",
+      "required": false
+    }
+  ]
+}

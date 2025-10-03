@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "sandek",
+	"version": "${version}",
+	"name": "Sandek",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Antihero"
+	],
+	"icon": "assets/sandek/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.sandek.main.Sandek"
+		],
+		"client": [
+          "net.sandek.client.SandekClient"
+		],
+		"fabric-datagen": [
+			"net.sandek.datagen.SandekDatagen"
+		]
+	},
+	"mixins": [
+		"sandek.mixins.json",
+		{
+			"config": "sandek.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"accessWidener": "sandek.accessWidener",
+	"depends": {
+		"fabricloader": ">=0.17.2",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}

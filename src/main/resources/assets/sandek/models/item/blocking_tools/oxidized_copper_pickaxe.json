@@ -1,0 +1,6 @@
+{
+    "parent": "sandek:item/handheld_blocking",
+    "textures": {
+        "layer0": "sandek:item/oxidized_copper_pickaxe"
+    }
+}

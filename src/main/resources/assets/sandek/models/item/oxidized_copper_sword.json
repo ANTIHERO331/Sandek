@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sandek:item/oxidized_copper_sword"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 0
+      },
+      "model": "sandek:item/oxidized_copper_sword"
+    },
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "sandek:item/blocking_tools/oxidized_copper_sword"
+    }
+  ]
+}

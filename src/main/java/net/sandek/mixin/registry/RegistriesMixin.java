@@ -1,0 +1,28 @@
+package net.sandek.mixin.registry;
+
+import net.minecraft.registry.Registries;
+import net.sandek.block.SandekFallingBlockManager;
+import net.sandek.main.init.SandekArmorManager;
+import net.sandek.main.init.SandekInteractionRangeManager;
+import net.sandek.main.Sandek;
+import net.sandek.main.init.SandekItemDurabilityManager;
+import net.sandek.main.init.SandekStatusEffectsManager;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Registries.class)
+public abstract class RegistriesMixin {
+    @Inject(method = "bootstrap", at = @At(value = "INVOKE", target = "Lnet/minecraft/registry/Registries;freezeRegistries()V"))
+    private static void sandek$initCustom(CallbackInfo ci) {
+        long cur = System.currentTimeMillis();
+        Sandek.LOGGER.info("Initializing Sandek gameplay modification");
+        SandekFallingBlockManager.bootstrap();
+        SandekInteractionRangeManager.bootstrap();
+        SandekArmorManager.bootstrap();
+        SandekStatusEffectsManager.bootstrap();
+        SandekItemDurabilityManager.bootstrap();
+        Sandek.LOGGER.info("Sandek gameplay modification initialized in {}ms", System.currentTimeMillis() - cur);
+    }
+}

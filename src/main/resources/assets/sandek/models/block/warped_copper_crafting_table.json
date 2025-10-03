@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/warped_planks",
+    "east": "sandek:block/warped_copper_crafting_table_side",
+    "north": "sandek:block/warped_copper_crafting_table_front",
+    "particle": "sandek:block/warped_copper_crafting_table_front",
+    "south": "sandek:block/warped_copper_crafting_table_side",
+    "up": "sandek:block/warped_crafting_table",
+    "west": "sandek:block/warped_copper_crafting_table_front"
+  }
+}

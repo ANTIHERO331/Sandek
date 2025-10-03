@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/mangrove_planks",
+    "east": "sandek:block/mangrove_silver_crafting_table_side",
+    "north": "sandek:block/mangrove_silver_crafting_table_front",
+    "particle": "sandek:block/mangrove_silver_crafting_table_front",
+    "south": "sandek:block/mangrove_silver_crafting_table_side",
+    "up": "sandek:block/mangrove_crafting_table",
+    "west": "sandek:block/mangrove_silver_crafting_table_front"
+  }
+}

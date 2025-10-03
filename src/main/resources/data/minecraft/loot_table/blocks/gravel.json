@@ -1,0 +1,151 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "predicates": {
+                      "minecraft:enchantments": [
+                        {
+                          "enchantments": "minecraft:silk_touch",
+                          "levels": {
+                            "min": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "name": "minecraft:gravel"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.15625,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:flint_shard"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.055555556,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:copper_nugget"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.018518519,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:silver_nugget"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.010416667,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "minecraft:flint"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.0061728396,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "minecraft:iron_nugget"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.0061728396,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "minecraft:gold_nugget"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.002057613,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:obsidian_shard"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 6.8587105E-4,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:emerald_shard"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 2.2862368E-4,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:diamond_shard"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 7.620789E-5,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:mithril_nugget"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 2.540263E-5,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "sandek:netherite_nugget"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:gravel"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

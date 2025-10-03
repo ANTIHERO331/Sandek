@@ -1,0 +1,20 @@
+accessWidener v2 named
+accessible method net/minecraft/world/GameRules register (Ljava/lang/String;Lnet/minecraft/world/GameRules$Category;Lnet/minecraft/world/GameRules$Type;)Lnet/minecraft/world/GameRules$Key;
+accessible method net/minecraft/world/GameRules$IntRule create (ILjava/util/function/BiConsumer;)Lnet/minecraft/world/GameRules$Type;
+accessible method net/minecraft/world/GameRules$IntRule create (IIILjava/util/function/BiConsumer;)Lnet/minecraft/world/GameRules$Type;
+accessible method net/minecraft/world/GameRules$IntRule create (I)Lnet/minecraft/world/GameRules$Type;
+accessible method net/minecraft/world/GameRules$BooleanRule create (ZLjava/util/function/BiConsumer;)Lnet/minecraft/world/GameRules$Type;
+accessible method net/minecraft/world/GameRules$BooleanRule create (Z)Lnet/minecraft/world/GameRules$Type;
+accessible method net/minecraft/screen/CraftingScreenHandler updateResult (Lnet/minecraft/screen/ScreenHandler;Lnet/minecraft/world/World;Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/inventory/RecipeInputInventory;Lnet/minecraft/inventory/CraftingResultInventory;Lnet/minecraft/recipe/RecipeEntry;)V
+accessible method net/minecraft/entity/LivingEntity spawnConsumptionEffects (Lnet/minecraft/item/ItemStack;I)V
+accessible method net/minecraft/entity/LivingEntity spawnItemParticles (Lnet/minecraft/item/ItemStack;I)V
+accessible method net/minecraft/entity/LivingEntity playEquipmentBreakEffects (Lnet/minecraft/item/ItemStack;)V
+accessible method net/minecraft/client/gui/screen/ingame/HandledScreen getSlotAt (DD)Lnet/minecraft/screen/slot/Slot;
+accessible method net/minecraft/entity/Entity isBeingRainedOn ()Z
+accessible method net/minecraft/screen/AbstractFurnaceScreenHandler isFuel (Lnet/minecraft/item/ItemStack;)Z
+accessible method net/minecraft/screen/AbstractFurnaceScreenHandler isSmeltable (Lnet/minecraft/item/ItemStack;)Z
+accessible method net/minecraft/recipe/RecipeManager get (Lnet/minecraft/recipe/RecipeType;Lnet/minecraft/util/Identifier;)Lnet/minecraft/recipe/RecipeEntry;
+accessible field net/minecraft/block/entity/AbstractFurnaceBlockEntity matchGetter Lnet/minecraft/recipe/RecipeManager$MatchGetter;
+accessible field net/minecraft/item/Item$Settings COMPONENT_MAP_INTERNER Lcom/google/common/collect/Interner;
+accessible method net/minecraft/screen/ScreenHandler insertItem (Lnet/minecraft/item/ItemStack;IIZ)Z
+accessible method net/minecraft/entity/mob/MobEntity prefersNewEquipment (Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z

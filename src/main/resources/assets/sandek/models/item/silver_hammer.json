@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sandek:item/silver_hammer"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 0
+      },
+      "model": "sandek:item/silver_hammer"
+    },
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "sandek:item/blocking_tools/silver_hammer"
+    }
+  ]
+}

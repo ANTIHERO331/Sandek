@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "minecraft:birch_log"
+    },
+    "S": [
+      {
+        "item": "sandek:sinew"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "X": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "SX",
+    "L#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sandek:birch_golden_crafting_table"
+  }
+}

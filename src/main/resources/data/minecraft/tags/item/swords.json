@@ -1,0 +1,22 @@
+{
+  "values": [
+    "sandek:flint_knife",
+    "sandek:obsidian_knife",
+    "sandek:oxidized_copper_sword",
+    "sandek:oxidized_copper_dagger",
+    "sandek:oxidized_copper_knife",
+    "sandek:copper_sword",
+    "sandek:copper_dagger",
+    "sandek:copper_knife",
+    "sandek:silver_sword",
+    "sandek:silver_dagger",
+    "sandek:silver_knife",
+    "sandek:golden_dagger",
+    "sandek:golden_knife",
+    "sandek:rusted_iron_sword",
+    "sandek:rusted_iron_dagger",
+    "sandek:rusted_iron_knife",
+    "sandek:iron_dagger",
+    "sandek:iron_knife"
+  ]
+}

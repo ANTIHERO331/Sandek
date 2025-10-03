@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "minecraft:dark_oak_log"
+    },
+    "S": [
+      {
+        "item": "sandek:sinew"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "X": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    "SX",
+    "L#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sandek:dark_oak_copper_crafting_table"
+  }
+}

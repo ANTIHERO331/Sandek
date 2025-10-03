@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "minecraft:obsidian"
+    },
+    "N": [
+      {
+        "item": "sandek:sinew"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "FF ",
+    "FSN",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sandek:obsidian_axe"
+  }
+}

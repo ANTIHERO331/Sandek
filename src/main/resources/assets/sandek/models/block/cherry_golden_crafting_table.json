@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/cherry_planks",
+    "east": "sandek:block/cherry_golden_crafting_table_side",
+    "north": "sandek:block/cherry_golden_crafting_table_front",
+    "particle": "sandek:block/cherry_golden_crafting_table_front",
+    "south": "sandek:block/cherry_golden_crafting_table_side",
+    "up": "sandek:block/cherry_crafting_table",
+    "west": "sandek:block/cherry_golden_crafting_table_front"
+  }
+}

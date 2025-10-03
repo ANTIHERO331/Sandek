@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "net.sandek.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftClientMixin",
+    "gui.hud.InGameHudMixin",
+    "network.ClientPlayerEntityMixin",
+    "network.ClientPlayerInteractionManagerMixin",
+    "screen.InventoryScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "gui.screen.HandledScreenMixin"
+  ]
+}

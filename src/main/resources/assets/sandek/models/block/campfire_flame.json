@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_campfire",
+  "textures": {
+    "fire": "sandek:block/campfire_flame",
+    "lit_log": "minecraft:block/campfire_log_lit"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/crimson_planks",
+    "east": "sandek:block/crimson_iron_crafting_table_side",
+    "north": "sandek:block/crimson_iron_crafting_table_front",
+    "particle": "sandek:block/crimson_iron_crafting_table_front",
+    "south": "sandek:block/crimson_iron_crafting_table_side",
+    "up": "sandek:block/crimson_crafting_table",
+    "west": "sandek:block/crimson_iron_crafting_table_front"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "minecraft:jungle_log"
+    },
+    "S": [
+      {
+        "item": "sandek:sinew"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "X": {
+      "item": "sandek:silver_ingot"
+    }
+  },
+  "pattern": [
+    "SX",
+    "L#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sandek:jungle_silver_crafting_table"
+  }
+}

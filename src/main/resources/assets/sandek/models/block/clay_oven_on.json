@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sandek:block/clay_oven_front_on",
+    "side": "sandek:block/clay_oven_side",
+    "top": "sandek:block/clay_oven_top"
+  }
+}

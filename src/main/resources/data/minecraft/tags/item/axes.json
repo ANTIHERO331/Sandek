@@ -1,0 +1,24 @@
+{
+  "values": [
+    "sandek:flint_hatchet",
+    "sandek:flint_axe",
+    "sandek:obsidian_hatchet",
+    "sandek:obsidian_axe",
+    "sandek:oxidized_copper_axe",
+    "sandek:oxidized_copper_hatchet",
+    "sandek:oxidized_copper_battleaxe",
+    "sandek:copper_axe",
+    "sandek:copper_hatchet",
+    "sandek:copper_battleaxe",
+    "sandek:silver_axe",
+    "sandek:silver_hatchet",
+    "sandek:silver_battleaxe",
+    "sandek:golden_hatchet",
+    "sandek:golden_battleaxe",
+    "sandek:rusted_iron_axe",
+    "sandek:rusted_iron_hatchet",
+    "sandek:rusted_iron_battleaxe",
+    "sandek:iron_hatchet",
+    "sandek:iron_battleaxe"
+  ]
+}

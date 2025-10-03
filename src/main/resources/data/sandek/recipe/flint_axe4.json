@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "N": [
+      {
+        "item": "sandek:sinew"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "FFN",
+    "FS ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sandek:flint_axe"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "variants": {
+    "facing=east,lit=false,burning_state=cinder": {
+      "model": "minecraft:block/campfire_off",
+      "y": 270
+    },
+    "facing=north,lit=false,burning_state=cinder": {
+      "model": "minecraft:block/campfire_off",
+      "y": 180
+    },
+    "facing=south,lit=false,burning_state=cinder": {
+      "model": "minecraft:block/campfire_off"
+    },
+    "facing=west,lit=false,burning_state=cinder": {
+      "model": "minecraft:block/campfire_off",
+      "y": 90
+    },
+
+    "facing=east,lit=true,burning_state=cinder": {
+      "model": "sandek:block/campfire_cinder",
+      "y": 270
+    },
+    "facing=north,lit=true,burning_state=cinder": {
+      "model": "sandek:block/campfire_cinder",
+      "y": 180
+    },
+    "facing=south,lit=true,burning_state=cinder": {
+      "model": "sandek:block/campfire_cinder"
+    },
+    "facing=west,lit=true,burning_state=cinder": {
+      "model": "sandek:block/campfire_cinder",
+      "y": 90
+    },
+
+    "facing=east,lit=true,burning_state=ember": {
+      "model": "sandek:block/campfire_ember",
+      "y": 270
+    },
+    "facing=north,lit=true,burning_state=ember": {
+      "model": "sandek:block/campfire_ember",
+      "y": 180
+    },
+    "facing=south,lit=true,burning_state=ember": {
+      "model": "sandek:block/campfire_ember"
+    },
+    "facing=west,lit=true,burning_state=ember": {
+      "model": "sandek:block/campfire_ember",
+      "y": 90
+    },
+
+    "facing=east,lit=true,burning_state=flame": {
+      "model": "sandek:block/campfire_flame",
+      "y": 270
+    },
+    "facing=north,lit=true,burning_state=flame": {
+      "model": "sandek:block/campfire_flame",
+      "y": 180
+    },
+    "facing=south,lit=true,burning_state=flame": {
+      "model": "sandek:block/campfire_flame"
+    },
+    "facing=west,lit=true,burning_state=flame": {
+      "model": "sandek:block/campfire_flame",
+      "y": 90
+    },
+
+    "facing=east,lit=true,burning_state=fire": {
+      "model": "minecraft:block/campfire",
+      "y": 270
+    },
+    "facing=north,lit=true,burning_state=fire": {
+      "model": "minecraft:block/campfire",
+      "y": 180
+    },
+    "facing=south,lit=true,burning_state=fire": {
+      "model": "minecraft:block/campfire"
+    },
+    "facing=west,lit=true,burning_state=fire": {
+      "model": "minecraft:block/campfire",
+      "y": 90
+    },
+
+    "facing=east,lit=true,burning_state=signal_fire": {
+      "model": "minecraft:block/campfire",
+      "y": 270
+    },
+    "facing=north,lit=true,burning_state=signal_fire": {
+      "model": "minecraft:block/campfire",
+      "y": 180
+    },
+    "facing=south,lit=true,burning_state=signal_fire": {
+      "model": "minecraft:block/campfire"
+    },
+    "facing=west,lit=true,burning_state=signal_fire": {
+      "model": "minecraft:block/campfire",
+      "y": 90
+    }
+  }
+}

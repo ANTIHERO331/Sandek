@@ -1,0 +1,13 @@
+{
+  "values": [
+    "sandek:steel_block",
+    "sandek:silver_block",
+    "sandek:silver_ore",
+    "sandek:deepslate_silver_ore",
+    "sandek:raw_silver_block",
+    "sandek:mithril_block",
+    "sandek:mithril_ore",
+    "sandek:deepslate_mithril_ore",
+    "sandek:raw_mithril_block"
+  ]
+}

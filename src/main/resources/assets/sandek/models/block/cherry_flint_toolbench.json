@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/cherry_log_top",
+    "east": "minecraft:block/cherry_log",
+    "north": "minecraft:block/cherry_log",
+    "particle": "minecraft:block/cherry_log",
+    "south": "minecraft:block/cherry_log",
+    "up": "sandek:block/cherry_flint_toolbench",
+    "west": "minecraft:block/cherry_log"
+  }
+}

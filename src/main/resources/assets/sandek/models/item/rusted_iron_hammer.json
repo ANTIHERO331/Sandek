@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sandek:item/rusted_iron_hammer"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 0
+      },
+      "model": "sandek:item/rusted_iron_hammer"
+    },
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "sandek:item/blocking_tools/rusted_iron_hammer"
+    }
+  ]
+}

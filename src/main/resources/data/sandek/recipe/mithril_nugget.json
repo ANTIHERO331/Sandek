@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sandek:mithril_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "sandek:mithril_nugget"
+  }
+}

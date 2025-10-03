@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/crimson_stem_top",
+    "east": "minecraft:block/crimson_stem",
+    "north": "minecraft:block/crimson_stem",
+    "particle": "minecraft:block/crimson_stem",
+    "south": "minecraft:block/crimson_stem",
+    "up": "sandek:block/crimson_obsidian_toolbench",
+    "west": "minecraft:block/crimson_stem"
+  }
+}

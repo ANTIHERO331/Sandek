@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/dark_oak_planks",
+    "east": "sandek:block/dark_oak_silver_crafting_table_side",
+    "north": "sandek:block/dark_oak_silver_crafting_table_front",
+    "particle": "sandek:block/dark_oak_silver_crafting_table_front",
+    "south": "sandek:block/dark_oak_silver_crafting_table_side",
+    "up": "sandek:block/dark_oak_crafting_table",
+    "west": "sandek:block/dark_oak_silver_crafting_table_front"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/netherite_pickaxe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 0
+      },
+      "model": "minecraft:item/netherite_pickaxe"
+    },
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "sandek:item/blocking_tools/netherite_pickaxe"
+    }
+  ]
+}

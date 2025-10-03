@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "minecraft:acacia_log"
+    },
+    "S": [
+      {
+        "item": "sandek:sinew"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "X": {
+      "item": "minecraft:flint"
+    }
+  },
+  "pattern": [
+    "SX",
+    "L#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sandek:acacia_flint_toolbench"
+  }
+}

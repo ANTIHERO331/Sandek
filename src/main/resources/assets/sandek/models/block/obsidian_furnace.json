@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sandek:block/obsidian_furnace_front",
+    "side": "sandek:block/obsidian_furnace_side",
+    "top": "sandek:block/obsidian_furnace_top"
+  }
+}

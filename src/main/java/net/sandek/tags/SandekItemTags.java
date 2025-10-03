@@ -1,0 +1,23 @@
+package net.sandek.tags;
+
+import net.minecraft.item.Item;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.Identifier;
+import net.sandek.main.Sandek;
+
+public class SandekItemTags {
+    public static final TagKey<Item> EMPTY = of("empty");
+    public static final TagKey<Item> FLINT_TOOLBENCH = of("flint_toolbench");
+    public static final TagKey<Item> OBSIDIAN_TOOLBENCH = of("obsidian_toolbench");
+    public static final TagKey<Item> COPPER_CRAFTING_TABLE = of("copper_crafting_table");
+    public static final TagKey<Item> SILVER_CRAFTING_TABLE = of("silver_crafting_table");
+    public static final TagKey<Item> GOLDEN_CRAFTING_TABLE = of("golden_crafting_table");
+    public static final TagKey<Item> IRON_CRAFTING_TABLE = of("iron_crafting_table");
+
+    private static TagKey<Item> of(String id) {
+        return TagKey.of(RegistryKeys.ITEM, Identifier.of(Sandek.ID, id));
+    }
+
+    public static void init() {}
+}

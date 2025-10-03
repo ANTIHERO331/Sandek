@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sandek:block/magenta_terracotta_oven_front_on",
+    "side": "sandek:block/magenta_terracotta_oven_side",
+    "top": "sandek:block/magenta_terracotta_oven_top"
+  }
+}

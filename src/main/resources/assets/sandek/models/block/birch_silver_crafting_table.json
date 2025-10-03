@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/birch_planks",
+    "east": "sandek:block/birch_silver_crafting_table_side",
+    "north": "sandek:block/birch_silver_crafting_table_front",
+    "particle": "sandek:block/birch_silver_crafting_table_front",
+    "south": "sandek:block/birch_silver_crafting_table_side",
+    "up": "sandek:block/birch_crafting_table",
+    "west": "sandek:block/birch_silver_crafting_table_front"
+  }
+}
