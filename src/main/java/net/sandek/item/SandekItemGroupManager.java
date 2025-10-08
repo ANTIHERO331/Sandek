@@ -27,7 +27,7 @@ public class SandekItemGroupManager {
             e.addBefore(ROTTEN_FLESH, BROWN_MUSHROOM);
             e.addAfter(BROWN_MUSHROOM, RED_MUSHROOM);
 
-            e.addBefore(MUSHROOM_STEM, SALAD);
+            e.addBefore(MUSHROOM_STEM, WILD_GARNISH);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(e -> {
             e.addAfter(RAW_COPPER, RAW_SILVER);

@@ -10,12 +10,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.tooltip.TooltipType;
+import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.UseAction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
 
 import java.util.List;
 
@@ -31,7 +32,9 @@ public class HatchetItem extends AxeItem {
 
     @Override
     public float getMiningSpeed(ItemStack stack, BlockState state) {
-        return super.getMiningSpeed(stack, state) / 2;
+        if (state.isIn(BlockTags.AXE_MINEABLE)) {
+            return super.getMiningSpeed(stack, state) / 3;
+        } else return super.getMiningSpeed(stack, state);
     }
 
     @Override
@@ -41,7 +44,7 @@ public class HatchetItem extends AxeItem {
         else {
             if (!world.isClient && state.getHardness(world, pos) != 0.0F && toolComponent.damagePerBlock() > 0)
                 stack.damage((toolComponent.damagePerBlock() == 1 ?
-                        (int) (RemappedHardnesses.get(state, world, pos) * 100) : toolComponent.damagePerBlock()) * 4 / 3, miner, EquipmentSlot.MAINHAND);
+                        (int) (BlockHardness.get(state, world, pos) * 100) : toolComponent.damagePerBlock()) * 4 / 3, miner, EquipmentSlot.MAINHAND);
 
             return true;
         }

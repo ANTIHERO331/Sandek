@@ -238,6 +238,8 @@ public class RecipeProperties {
         addCraftingRecipeLevel(SandekItems.STEEL_NUGGET, AT_INVENTORY);
         addCraftingRecipeLevel(SandekItems.MITHRIL_NUGGET, AT_INVENTORY);
         addCraftingRecipeLevel(SandekItems.NETHERITE_NUGGET, AT_INVENTORY);
+        addCraftingRecipeLevel(SandekItems.WILD_GARNISH, AT_INVENTORY);
+        addCraftingRecipeLevel(Items.HAY_BLOCK, AT_INVENTORY);
 
         addCraftingRecipeLevel("sandek:flint", AT_INVENTORY);
         addCraftingRecipeLevel("sandek:flint_hatchet1", AT_INVENTORY);

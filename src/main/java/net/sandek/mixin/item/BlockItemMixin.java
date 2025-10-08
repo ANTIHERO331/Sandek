@@ -6,15 +6,20 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
+import net.minecraft.world.World;
 import net.sandek.api.TickedUsage;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
+import net.sandek.entity.ai.ZombieEventHandler;
 import net.sandek.world.SandekGameRules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.concurrent.CompletableFuture;
 
 @Mixin(BlockItem.class)
 public abstract class BlockItemMixin extends Item {
@@ -29,15 +34,19 @@ public abstract class BlockItemMixin extends Item {
         if (context.getPlayer() == null || context.getPlayer().isCreative()) return;
         boolean isHungry = context.getPlayer().getHungerManager().getFoodLevel() == 0 && context.getPlayer().getHungerManager().getSaturationLevel() == 0
                 && Block.isShapeFullCube(getBlock().getDefaultState().getCollisionShape(context.getWorld(), context.getBlockPos()))
-                && !RemappedHardnesses.isPortable(getBlock().getDefaultState());
+                && !BlockHardness.isPortable(getBlock().getDefaultState());
         if (isHungry || ((TickedUsage)context.getPlayer()).sandek$getLastUsedTicks() <= context.getWorld().getGameRules().getInt(SandekGameRules.ITEM_USE_COOLDOWN))
             cir.setReturnValue(ActionResult.PASS);
     }
 
     @Inject(method = "place(Lnet/minecraft/item/ItemPlacementContext;)Lnet/minecraft/util/ActionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;emitGameEvent(Lnet/minecraft/registry/entry/RegistryEntry;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/event/GameEvent$Emitter;)V"))
-    private void sandek$onPlaceFinished(ItemPlacementContext context, CallbackInfoReturnable<ActionResult> cir, @Local PlayerEntity playerEntity) {
+    private void sandek$onPlaceFinished(ItemPlacementContext context, CallbackInfoReturnable<ActionResult> cir, @Local World world, @Local PlayerEntity playerEntity) {
         ((TickedUsage) playerEntity).sandek$resetLastUsedTicks();
-        if (!playerEntity.isCreative() && !RemappedHardnesses.isPortable(getBlock().getDefaultState()))
-            playerEntity.addExhaustion(RemappedHardnesses.get(getBlock().getDefaultState(), context.getWorld(), context.getBlockPos()));
+        if (!playerEntity.isCreative() && !BlockHardness.isPortable(getBlock().getDefaultState()))
+            playerEntity.addExhaustion(BlockHardness.get(getBlock().getDefaultState(), world, context.getBlockPos()));
+
+        if (!world.isClient) {
+            CompletableFuture.runAsync(() -> ZombieEventHandler.onBlockPlaced((ServerWorld) world, playerEntity, 16), world.getServer());
+        }
     }
 }

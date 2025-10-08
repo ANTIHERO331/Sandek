@@ -3,19 +3,12 @@ package net.sandek.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
 import net.minecraft.data.client.*;
-import net.minecraft.item.ArmorItem;
-import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
-import net.sandek.block.AbstractLeveledFurnaceBlock;
-import net.sandek.block.SandekBlocks;
-import net.sandek.block.SmokerBlock;
 import net.sandek.main.Sandek;
 
 import java.util.Arrays;
-import java.util.Objects;
 
 import static net.sandek.item.SandekItems.*;
 
@@ -117,10 +110,13 @@ class SandekModelGen extends FabricModelProvider {
         itemModelGenerator.register(RAW_SILVER, Models.GENERATED);
         itemModelGenerator.register(RAW_MITHRIL, Models.GENERATED);
         itemModelGenerator.register(MANURE, Models.GENERATED);
-        itemModelGenerator.register(SALAD, Models.GENERATED);
+        itemModelGenerator.register(LETTUCE, Models.GENERATED);
+        itemModelGenerator.register(WILD_GARNISH, Models.GENERATED);
         itemModelGenerator.register(MILK_BOWL, Models.GENERATED);
         itemModelGenerator.register(WATER_BOWL, Models.GENERATED);
         itemModelGenerator.register(CHEESE, Models.GENERATED);
+        itemModelGenerator.register(RAW_BONE_STEW, Models.GENERATED);
+        itemModelGenerator.register(BONE_STEW, Models.GENERATED);
 //
 //        itemModelGenerator.register(FLINT_HATCHET, Models.HANDHELD);
 //        itemModelGenerator.register(FLINT_AXE, Models.HANDHELD);

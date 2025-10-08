@@ -2,17 +2,16 @@ package net.sandek.mixin.entity.mob;
 
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
+import net.minecraft.entity.ai.goal.FleeEntityGoal;
 import net.minecraft.entity.ai.goal.RevengeGoal;
-import net.minecraft.entity.ai.pathing.EntityNavigation;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
-import net.minecraft.entity.mob.HostileEntity;
-import net.minecraft.entity.mob.ZombieEntity;
+import net.minecraft.entity.mob.*;
 import net.minecraft.entity.passive.*;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.item.ToolItem;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.random.Random;
@@ -20,13 +19,13 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
-import net.sandek.entity.ai.goal.ConsumeItemGoal;
-import net.sandek.entity.ai.goal.FindAndPickItemGoal;
-import net.sandek.entity.ai.goal.ZombieActiveTargetGoal;
-import net.sandek.entity.ai.pathing.ZombieNavigation;
+import net.sandek.entity.EntityUtils;
+import net.sandek.entity.ai.goal.*;
+import net.sandek.entity.mob.ZombieVisibilityCache;
 import net.sandek.item.SandekItems;
-import net.sandek.main.init.SandekInteractionRangeManager;
+import net.sandek.item.tool.ExtraToolMaterials;
 import org.apache.commons.compress.utils.Lists;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -42,15 +41,30 @@ import java.util.Objects;
 
 @Mixin(ZombieEntity.class)
 public abstract class ZombieEntityMixin extends HostileEntity {
+
+    @Shadow
+    public abstract void setBaby(boolean baby);
+    @Shadow
+    public abstract void setCanBreakDoors(boolean canBreakDoors);
+
     @Unique
     private final List<ZombieEntity> sandek$toNotifyEntities = Lists.newArrayList();
     @Unique
     private int sandek$senseCooldownTicker = 0;
     @Unique
     private int sandek$targetNotifierIterator = 0;
+    @Unique
+    private BreakBlockGoal sandek$breakBlockGoal;
+    @Unique
+    private boolean sandek$breakBlockEnabled = false;
 
     protected ZombieEntityMixin(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
+    }
+
+    @Inject(method = "<init>(Lnet/minecraft/entity/EntityType;Lnet/minecraft/world/World;)V", at = @At("TAIL"))
+    private void sandek$init(EntityType<? extends MobEntity> entityType, World world, CallbackInfo ci) {
+        sandek$breakBlockGoal = new BreakBlockGoal(this);
     }
 
     @Inject(method = "createZombieAttributes", at = @At("HEAD"), cancellable = true)
@@ -62,12 +76,6 @@ public abstract class ZombieEntityMixin extends HostileEntity {
                 .add(EntityAttributes.GENERIC_ARMOR, 4.0)
                 .add(EntityAttributes.ZOMBIE_SPAWN_REINFORCEMENTS));
     }
-
-    @Shadow
-    public abstract void setBaby(boolean baby);
-
-    @Shadow
-    public abstract void setCanBreakDoors(boolean canBreakDoors);
 
     @Redirect(method = "initCustomGoals", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/ai/goal/RevengeGoal;setGroupRevenge([Ljava/lang/Class;)Lnet/minecraft/entity/ai/goal/RevengeGoal;"))
     private RevengeGoal sandek$setForZombies(RevengeGoal instance, Class<?>... noHelpTypes) {
@@ -96,7 +104,7 @@ public abstract class ZombieEntityMixin extends HostileEntity {
 
     @Inject(method = "initialize", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/ZombieEntity;initEquipment(Lnet/minecraft/util/math/random/Random;Lnet/minecraft/world/LocalDifficulty;)V"))
     private void sandek$initExtra(ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason spawnReason, EntityData entityData, CallbackInfoReturnable<EntityData> cir) {
-        this.setBaby(false);
+        if (getVehicle() == null || isBaby()) this.setBaby(false);
         this.setCanBreakDoors(false);
         this.setCanPickUpLoot(true);
         sandek$toNotifyEntities.clear();
@@ -106,7 +114,7 @@ public abstract class ZombieEntityMixin extends HostileEntity {
     private void sandek$invalidate(ZombieEntity instance) {
     }
 
-    @Inject(method = "initEquipment", at = @At("TAIL"))
+    @Inject(method = "initEquipment", at = @At("HEAD"), cancellable = true)
     private void sandek$initCustomEquipment(Random random, LocalDifficulty localDifficulty, CallbackInfo ci) {
         if (random.nextFloat() < (this.getWorld().getDifficulty() == Difficulty.HARD ? 0.01F : 0.005F)) {
             int i = random.nextInt(8);
@@ -121,6 +129,7 @@ public abstract class ZombieEntityMixin extends HostileEntity {
                 case 7 -> equipStack(EquipmentSlot.MAINHAND, new ItemStack(SandekItems.IRON_SHEARS));
             }
         }
+        ci.cancel();
     }
 
     @Override
@@ -147,11 +156,23 @@ public abstract class ZombieEntityMixin extends HostileEntity {
         } else {
             sandek$toNotifyEntities.clear();
         }
+
+        if (getTarget() != null) {
+            if (getTarget().distanceTo(this) < getAttributeValue(EntityAttributes.GENERIC_FOLLOW_RANGE) / 4) {
+                if (!sandek$breakBlockEnabled) {
+                    this.goalSelector.add(2, sandek$breakBlockGoal);
+                    sandek$breakBlockEnabled = true;
+                }
+            }
+        } else if (sandek$breakBlockEnabled) {
+            this.goalSelector.remove(sandek$breakBlockGoal);
+            sandek$breakBlockEnabled = false;
+        }
     }
 
     @Override
-    protected EntityNavigation createNavigation(World world) {
-        return new ZombieNavigation((ZombieEntity) (Object) this, world);
+    public void setTarget(@Nullable LivingEntity target) {
+        super.setTarget(target);
     }
 
     @Override
@@ -163,7 +184,7 @@ public abstract class ZombieEntityMixin extends HostileEntity {
     }
 
     @Override
-    protected Box getAttackBox() {
+    public Box getAttackBox() {
         Entity entity = this.getVehicle();
         Box box3;
         if (entity != null) {
@@ -176,8 +197,7 @@ public abstract class ZombieEntityMixin extends HostileEntity {
             box3 = this.getBoundingBox();
         }
 
-        Item item = getStackInHand(getActiveHand()).getItem();
-        double d = 1.5 + SandekInteractionRangeManager.ENTITY_INTERACTION_RANGE.getOrDefault(item, 0f) - 0.3;
+        double d = 1.5 + EntityUtils.getExtraEntityReach(getMainHandStack()) - 0.3;
         return box3.expand(d, 0, d);
     }
 
@@ -185,6 +205,10 @@ public abstract class ZombieEntityMixin extends HostileEntity {
     public boolean prefersNewEquipment(ItemStack newStack, ItemStack oldStack) {
         if (getHealth() < getMaxHealth()) {
             return newStack.isIn(ItemTags.MEAT);
+        }
+
+        if (newStack.getItem() instanceof ToolItem toolItem && toolItem.getMaterial() == ExtraToolMaterials.SILVER) {
+            return false;
         }
 
         return super.prefersNewEquipment(newStack, oldStack);

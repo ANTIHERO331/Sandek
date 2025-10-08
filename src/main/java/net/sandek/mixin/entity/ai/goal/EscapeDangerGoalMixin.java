@@ -36,10 +36,13 @@ public abstract class EscapeDangerGoalMixin extends Goal {
             return false;
         }
 
-        Vec3d safePos = NoPenaltyTargeting.findFrom(this.mob, 16, 7, damageSource.getPosition());
+        boolean useAttackerPos = damageSource.getAttacker() != null;
+        Vec3d damageSourcePos = useAttackerPos ? damageSource.getAttacker().getPos() : damageSource.getPosition();
+
+        Vec3d safePos = NoPenaltyTargeting.findFrom(this.mob, 16, 7, damageSourcePos);
         if (safePos == null) {
             return false;
-        } else if (damageSource.getPosition().squaredDistanceTo(safePos.x, safePos.y, safePos.z) < damageSource.getPosition().squaredDistanceTo(this.mob.getPos())) {
+        } else if (damageSourcePos.squaredDistanceTo(safePos.x, safePos.y, safePos.z) < damageSourcePos.squaredDistanceTo(this.mob.getPos())) {
             return false;
         } else {
             this.sandek$fleePath = this.mob.getNavigation().findPathTo(safePos.x, safePos.y, safePos.z, 0);

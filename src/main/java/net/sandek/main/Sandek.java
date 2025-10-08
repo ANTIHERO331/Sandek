@@ -4,14 +4,18 @@ import net.fabricmc.api.ModInitializer;
 import net.sandek.block.SandekBlocks;
 import net.sandek.block.SandekReplaceableBlocks;
 import net.sandek.block.entity.SandekBlockEntityTypes;
+import net.sandek.component.SandekComponentTypes;
+import net.sandek.component.type.SandekNutritionComponents;
+import net.sandek.component.type.VanillaFoodNutritions;
 import net.sandek.component.type.SandekFoodComponents;
 import net.sandek.entity.SandekEntityTypes;
 import net.sandek.entity.ai.brain.SandekMemoryModuleTypes;
-import net.sandek.entity.player.SandekNutritionManager;
+import net.sandek.entity.effect.SandekStatusEffects;
 import net.sandek.item.SandekItemGroupManager;
 import net.sandek.item.SandekItems;
 import net.sandek.item.food.VanillaFoodItems;
 import net.sandek.item.tool.ExtraToolMaterials;
+import net.sandek.main.config.SandekConfig;
 import net.sandek.main.registry.SandekEventHandler;
 import net.sandek.network.payload.SandekPayloadTypes;
 import net.sandek.screen.SandekScreenHandlerTypes;
@@ -28,10 +32,17 @@ public class Sandek implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        SandekConfig.load();
+
         ExtraToolMaterials.HarvestLevels.init();
         ExtraToolMaterials.VanillaDurabilityModify.init();
         SandekReplaceableBlocks.init();
+        SandekFoodComponents.init();
+        SandekNutritionComponents.init();
         VanillaFoodItems.init();
+        VanillaFoodNutritions.init();
+        SandekComponentTypes.init();
+        SandekStatusEffects.init();
 
         SandekBlockTags.init();
         SandekItemTags.init();
@@ -40,12 +51,10 @@ public class Sandek implements ModInitializer {
         SandekItems.init();
         SandekEntityTypes.init();
         SandekGameRules.init();
-        SandekNutritionManager.bootstrap();
 
         SandekItemGroupManager.init();
         SandekScreenHandlerTypes.init();
         SandekBlockEntityTypes.init();
-        SandekFoodComponents.init();
         SandekMemoryModuleTypes.init();
         BiomeFeatureManager.init();
 

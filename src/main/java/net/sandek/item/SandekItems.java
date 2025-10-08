@@ -1,15 +1,16 @@
 package net.sandek.item;
 
 import net.minecraft.block.Block;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
 import net.sandek.block.SandekBlocks;
+import net.sandek.component.NutritionComponent;
+import net.sandek.component.SandekComponentTypes;
 import net.sandek.component.type.SandekFoodComponents;
-import net.sandek.entity.player.SandekNutritionManager;
+import net.sandek.component.type.SandekNutritionComponents;
 import net.sandek.item.armor.ExtraArmorMaterials;
 import net.sandek.item.tool.ExtraToolMaterials;
 import net.sandek.main.Sandek;
@@ -19,6 +20,7 @@ import java.util.function.UnaryOperator;
 import static net.sandek.item.ItemFactory.*;
 
 public class SandekItems {
+    public static final Item DEBUG_CAPSULE = register("debug_capsule", new Item(new Item.Settings().maxCount(64).rarity(Rarity.EPIC).food(SandekFoodComponents.DEBUG_CAPSULE).component(SandekComponentTypes.NUTRITION, SandekNutritionComponents.DEBUG_CAPSULE).fireproof()));
     public static final Item FLINT_SHARD = register("flint_shard", createNormal(64));
     public static final Item OBSIDIAN_SHARD = register("obsidian_shard", createNormal(64));
     public static final Item EMERALD_SHARD = register("emerald_shard", createNormal(64));
@@ -36,10 +38,13 @@ public class SandekItems {
     public static final Item RAW_SILVER = register("raw_silver", createNormal(32));
     public static final Item RAW_MITHRIL = register("raw_mithril", createNormal(32));
     public static final Item MANURE = register("manure", createNormal(16));
-    public static final Item SALAD = register("salad", createFood(4, SandekFoodComponents.SALAD, new SandekNutritionManager.FoodNutritions(0.2f, 8, 10, 0, 0)));
-    public static final Item MILK_BOWL = register("milk_bowl", createFood(4, SandekFoodComponents.MILK_BOWL, new SandekNutritionManager.FoodNutritions(1.0f, 0, 0, 12, 0)));
-    public static final Item WATER_BOWL = register("water_bowl", new WaterBowlItem(new Item.Settings().maxCount(4)));
-    public static final Item CHEESE = register("cheese", createFood(16, SandekFoodComponents.CHEESE, new SandekNutritionManager.FoodNutritions(0.1f, 0, 0, 48, 0)));
+    public static final Item LETTUCE = register("lettuce", createFood(16, SandekFoodComponents.LETTUCE, SandekNutritionComponents.LETTUCE));
+    public static final Item WILD_GARNISH = register("wild_garnish", createFood(4, SandekFoodComponents.WILD_GARNISH, SandekNutritionComponents.WILD_GARNISH));
+    public static final Item MILK_BOWL = register("milk_bowl", new BeverageBowlItem(new Item.Settings().food(SandekFoodComponents.MILK_BOWL).maxCount(4), builder -> builder.water(1.0f).protein(12)));
+    public static final Item WATER_BOWL = register("water_bowl", new BeverageBowlItem(new Item.Settings().maxCount(4), builder -> builder));
+    public static final Item CHEESE = register("cheese", createFood(16, SandekFoodComponents.CHEESE, SandekNutritionComponents.CHEESE));
+    public static final Item RAW_BONE_STEW = register("raw_bone_stew", createFood(4, SandekFoodComponents.RAW_BONE_STEW, SandekNutritionComponents.RAW_BONE_STEW));
+    public static final Item BONE_STEW = register("bone_stew", createFood(4, SandekFoodComponents.BONE_STEW, SandekNutritionComponents.BONE_STEW));
 
     public static final Item FLINT_HATCHET = register("flint_hatchet", createHatchet(ExtraToolMaterials.FLINT));
     public static final Item FLINT_AXE = register("flint_axe", createAxe(ExtraToolMaterials.FLINT));

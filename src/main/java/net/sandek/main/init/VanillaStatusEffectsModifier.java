@@ -11,7 +11,7 @@ import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 import net.sandek.entity.effect.ResistanceStatusEffect;
 
-public class SandekStatusEffectsManager {
+public class VanillaStatusEffectsModifier {
     private static void register(RegistryEntry<StatusEffect> oldValue, StatusEffect newValue) {
         Identifier id = Registries.STATUS_EFFECT.getId(oldValue.value());
         Registry.registerReference(Registries.STATUS_EFFECT, id, newValue);

@@ -10,7 +10,7 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.sandek.api.TickedUsage;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
 import net.sandek.world.SandekGameRules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,13 +36,8 @@ public abstract class ShearsItemMixin extends Item {
         ((TickedUsage) playerEntity).sandek$resetLastUsedTicks();
     }
 
-    @ModifyConstant(method = "postMine", constant = @Constant(intValue = 1))
-    private int sandek$getDamageAmount(int constant, @Local(argsOnly = true) World world, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) BlockPos pos) {
-        return (int) (RemappedHardnesses.get(state, world, pos) * 100);
-    }
-
     @ModifyConstant(method = "useOnBlock", constant = @Constant(intValue = 1))
     private int sandek$getDamageAmount1(int constant, @Local World world, @Local(ordinal = 0) BlockState state, @Local BlockPos pos) {
-        return (int) (RemappedHardnesses.get(state, world, pos) * 100);
+        return (int) (BlockHardness.get(state, world, pos) * 100);
     }
 }

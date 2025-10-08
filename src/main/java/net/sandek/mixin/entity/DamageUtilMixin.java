@@ -1,10 +1,13 @@
 package net.sandek.mixin.entity;
 
 import net.minecraft.entity.DamageUtil;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ShieldItem;
-import net.sandek.main.Sandek;
+import net.minecraft.registry.tag.EntityTypeTags;
+import net.sandek.item.armor.ExtraArmorMaterials;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,6 +21,18 @@ public abstract class DamageUtilMixin {
             cir.setReturnValue(damageAmount);
         } else {
             float damageLeft = damageAmount - armor * (1.0f + armorToughness / 25);
+
+            if (damageSource.getAttacker() != null && damageSource.getAttacker().getType().isIn(EntityTypeTags.UNDEAD)) {
+                float decrementPercent = 0;
+                for (EquipmentSlot slot : EquipmentSlot.values()) {
+                    if (armorWearer.getEquippedStack(slot).getItem() instanceof ArmorItem armorItem && armorItem.getMaterial() == ExtraArmorMaterials.SILVER) {
+                        decrementPercent += 0.02f;
+                    }
+                }
+
+                damageLeft -= damageLeft * decrementPercent;
+            }
+
             if (damageLeft <= 0.0f) {
                 damageLeft = 0;
                 if (armorWearer.isPlayer()) {

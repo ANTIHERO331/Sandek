@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:beef"
+    },
+    [
+      {
+        "item": "minecraft:beef"
+      },
+      {
+        "item": "minecraft:mutton"
+      }
+    ],
+    [
+      {
+        "item": "minecraft:beef"
+      },
+      {
+        "item": "minecraft:mutton"
+      }
+    ],
+    {
+      "item": "sandek:water_bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sandek:raw_bone_stew"
+  }
+}

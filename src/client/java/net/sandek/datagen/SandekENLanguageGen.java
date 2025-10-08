@@ -127,6 +127,7 @@ class SandekENLanguageGen extends FabricLanguageProvider {
         }
         translationBuilder.add("item.silver_armor.special_effect", "Decreases damage from undead monster");
         translationBuilder.add("campfire.fuel_too_much", "Added too much fuels");
+        translationBuilder.add("bed.block_not_safe", "Noises of neaby block awakened you");
 
         translationBuilder.add(SandekItems.FLINT_SHARD, "Flint Shard");
         translationBuilder.add(SandekItems.OBSIDIAN_SHARD, "Obsidian Shard");
@@ -145,10 +146,13 @@ class SandekENLanguageGen extends FabricLanguageProvider {
         translationBuilder.add(SandekItems.RAW_SILVER, "Raw Silver");
         translationBuilder.add(SandekItems.RAW_MITHRIL, "Raw Mithril");
         translationBuilder.add(SandekItems.MANURE, "Manure");
-        translationBuilder.add(SandekItems.SALAD, "Salad");
+        translationBuilder.add(SandekItems.LETTUCE, "Lettuce");
+        translationBuilder.add(SandekItems.WILD_GARNISH, "Wild Garnish");
         translationBuilder.add(SandekItems.MILK_BOWL, "Milk Bowl");
         translationBuilder.add(SandekItems.WATER_BOWL, "Water Bowl");
         translationBuilder.add(SandekItems.CHEESE, "Cheese");
+        translationBuilder.add(SandekItems.RAW_BONE_STEW, "Raw Bone Stew");
+        translationBuilder.add(SandekItems.BONE_STEW, "Cooked Bone Stew");
 
         Registries.ITEM.forEach(item -> {
             if (Objects.equals(Registries.ITEM.getId(item).getNamespace(), Sandek.ID)) {

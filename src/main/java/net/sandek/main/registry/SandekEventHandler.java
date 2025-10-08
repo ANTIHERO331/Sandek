@@ -5,22 +5,22 @@ import net.fabricmc.fabric.api.event.player.*;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsage;
 import net.minecraft.item.Items;
-import net.minecraft.potion.Potions;
 import net.minecraft.registry.tag.FluidTags;
-import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.RaycastContext;
 import net.minecraft.world.event.GameEvent;
 import net.sandek.api.TickedUsage;
 import net.sandek.block.SandekBlocks;
@@ -67,27 +67,6 @@ public class SandekEventHandler {
 
             return ActionResult.PASS;
         });
-        UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
-            if (hitResult.getType() == HitResult.Type.MISS) return ActionResult.PASS;
-            else if (hitResult.getType() == HitResult.Type.BLOCK) {
-                ItemStack itemStack = player.getStackInHand(hand);
-                if (itemStack.isOf(Items.BOWL)) {
-                    BlockPos blockPos = hitResult.getBlockPos();
-                    if (!world.canPlayerModifyAt(player, blockPos)) {
-                        return ActionResult.PASS;
-                    }
-
-                    if (world.getFluidState(blockPos).isIn(FluidTags.WATER)) {
-                        world.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_BOTTLE_FILL, SoundCategory.NEUTRAL, 1.0F, 1.0F);
-                        world.emitGameEvent(player, GameEvent.FLUID_PICKUP, blockPos);
-                        ItemUsage.exchangeStack(itemStack, player, new ItemStack(SandekItems.WATER_BOWL));
-                        return ActionResult.SUCCESS;
-                    }
-                }
-            }
-
-            return ActionResult.PASS;
-        });
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             ItemStack stack = player.getMainHandStack();
@@ -123,6 +102,35 @@ public class SandekEventHandler {
             return TypedActionResult.pass(stack);
         });
 
+        UseItemCallback.EVENT.register((user, world, hand) -> {
+            ItemStack itemStack = user.getStackInHand(hand);
+            if (!itemStack.isOf(Items.BOWL)) return TypedActionResult.pass(itemStack);
+
+            Vec3d vec3d = user.getEyePos();
+            Vec3d vec3d2 = vec3d.add(user.getRotationVector(user.getPitch(), user.getYaw()).multiply(user.getBlockInteractionRange()));
+            BlockHitResult blockHitResult = world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.SOURCE_ONLY, user));
+            if (blockHitResult.getType() == HitResult.Type.BLOCK) {
+                BlockPos blockPos = blockHitResult.getBlockPos();
+                if (!world.canPlayerModifyAt(user, blockPos)) {
+                    return TypedActionResult.pass(itemStack);
+                }
+
+                if (world.getFluidState(blockPos).isIn(FluidTags.WATER)) {
+                    world.playSound(user, user.getX(), user.getY(), user.getZ(), SoundEvents.ITEM_BOTTLE_FILL, SoundCategory.NEUTRAL, 1.0F, 1.0F);
+                    world.emitGameEvent(user, GameEvent.FLUID_PICKUP, blockPos);
+                    ItemStack output = new ItemStack(SandekItems.WATER_BOWL, 1);
+                    ItemStack stack = ItemUsage.exchangeStack(itemStack, user, output);
+                    if (stack == output) {
+                        if (!user.getInventory().insertStack(stack)) {
+                            user.dropItem(output, false);
+                        }
+                    }
+                    return TypedActionResult.success(stack, world.isClient);
+                }
+            }
+            return TypedActionResult.pass(itemStack);
+        });
+
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (entity.getType().equals(EntityType.COW)) {
                 ItemStack stack = player.getStackInHand(hand);
@@ -134,11 +142,6 @@ public class SandekEventHandler {
                 }
             }
             return ActionResult.PASS;
-        });
-        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-            world.getEntitiesByClass(HostileEntity.class, player.getBoundingBox(player.getPose()).expand(16),
-                            hostileEntity -> hostileEntity.getTarget() == null)
-                    .forEach(e -> e.setTarget(player));
         });
     }
 

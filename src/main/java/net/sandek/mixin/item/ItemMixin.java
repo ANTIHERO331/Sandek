@@ -13,7 +13,8 @@ import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.sandek.api.TickedUsage;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
+import net.sandek.entity.effect.SandekStatusEffects;
 import net.sandek.world.SandekGameRules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,9 +26,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ItemMixin {
     @Redirect(method = "postMine", at = @At(value = "INVOKE", target = "Lnet/minecraft/component/type/ToolComponent;damagePerBlock()I", ordinal = 1))
     private int sandek$damageOther(ToolComponent instance, @Local(argsOnly = true) World world, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) BlockPos pos) {
-        if (RemappedHardnesses.isPortable(state)) return 0;
+        if (BlockHardness.isPortable(state)) return 0;
 
-        if (instance.damagePerBlock() == 1) return (int) (RemappedHardnesses.get(state, world, pos) * 100);
+        if (instance.damagePerBlock() == 1) return (int) (BlockHardness.get(state, world, pos) * 100);
         else return instance.damagePerBlock();
     }
 
@@ -37,9 +38,10 @@ public abstract class ItemMixin {
             cir.setReturnValue(TypedActionResult.pass(user.getStackInHand(hand)));
     }
 
-    @Redirect(method = "finishUsing", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;eatFood(Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;Lnet/minecraft/component/type/FoodComponent;)Lnet/minecraft/item/ItemStack;"))
-    private ItemStack sandek$resetUsingTicks(LivingEntity instance, World world, ItemStack stack, FoodComponent foodComponent) {
-        if (instance instanceof PlayerEntity player) ((TickedUsage) player).sandek$resetLastUsedTicks();
-        return instance.eatFood(world, stack, foodComponent);
+    @Inject(method = "getMaxUseTime", at = @At("TAIL"), cancellable = true)
+    private void sandek$checkStatusEffect(ItemStack stack, LivingEntity user, CallbackInfoReturnable<Integer> cir) {
+        if (user.hasStatusEffect(SandekStatusEffects.DIABETES)) {
+            cir.setReturnValue(cir.getReturnValueI() * (user.getStatusEffect(SandekStatusEffects.DIABETES).getAmplifier()));
+        }
     }
 }

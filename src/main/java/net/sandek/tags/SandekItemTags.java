@@ -14,6 +14,7 @@ public class SandekItemTags {
     public static final TagKey<Item> SILVER_CRAFTING_TABLE = of("silver_crafting_table");
     public static final TagKey<Item> GOLDEN_CRAFTING_TABLE = of("golden_crafting_table");
     public static final TagKey<Item> IRON_CRAFTING_TABLE = of("iron_crafting_table");
+    public static final TagKey<Item> WILD_GARNISH_FOODS = of("wild_garnish_foods");
 
     private static TagKey<Item> of(String id) {
         return TagKey.of(RegistryKeys.ITEM, Identifier.of(Sandek.ID, id));

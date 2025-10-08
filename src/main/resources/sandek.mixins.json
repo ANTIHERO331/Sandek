@@ -5,6 +5,7 @@
   "mixins": [
     "block.AbstractBlockMixin",
     "block.AbstractBlockMixin$AbstractBlockStateMixin",
+    "block.BedBlockMixin",
     "block.CampfireBlockMixin",
     "block.FallingBlockMixin",
     "block.LeavesBlockMixin",
@@ -18,6 +19,7 @@
     "entity.ai.pathing.PathNodeNavigatorMixin",
     "entity.effect.PoisonStatusEffectMixin",
     "entity.mob.DrownedEntityMixin",
+    "entity.mob.HostileEntityMixin",
     "entity.mob.MobEntityMixin",
     "entity.mob.ZombieEntityMixin",
     "entity.passive.AnimalEntityMixin",

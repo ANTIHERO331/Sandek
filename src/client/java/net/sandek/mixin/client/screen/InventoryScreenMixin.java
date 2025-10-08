@@ -111,9 +111,10 @@ public abstract class InventoryScreenMixin extends AbstractInventoryScreen<Playe
     @Inject(method = "render", at = @At("TAIL"))
     private void sandek$drawProgressData(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (craftingFlag && isPointWithinBounds(this.x + 135, this.y + 29, 16, 13, this.x + mouseX, this.y + mouseY)) {
-            MutableText progress = Text.translatable("crafting.sandek.progress");
-            progress.append(Text.literal(MathHelper.floor( (float) craftingTicks / totalCraftingTicks * 100f) + "%")
-                    .styled(style -> style.withColor(0x08E977)));
+            MutableText progress = Text.translatable("crafting.sandek.progress")
+                    .append(Text.literal(MathHelper.floor( (float) craftingTicks / totalCraftingTicks * 100f) + "%")
+                            .styled(style -> style.withColor(0xD8FD05)) // used prev: 0x08E977
+                    );
 
             List<Text> tooltipNormal = List.of(Text.translatable("crafting.sandek.progress_hint"));
             List<Text> tooltipDetailed = List.of(
@@ -147,6 +148,7 @@ public abstract class InventoryScreenMixin extends AbstractInventoryScreen<Playe
 
         if (keyCode == GLFW.GLFW_KEY_ESCAPE && statsOverlay.canShow) {
             statsOverlay.canShow = false;
+            cir.setReturnValue(true);
         }
     }
 

@@ -13,7 +13,7 @@ import net.minecraft.recipe.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.world.World;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
 import net.sandek.main.Sandek;
 import net.sandek.main.registry.SandekRegistries;
 import org.apache.commons.compress.utils.Lists;
@@ -104,7 +104,7 @@ public class ItemDifficulty {
 
     private void initBlockItemDifficulty() {
         if (isWorldInvalid()) return;
-        BLOCK_ITEMS.forEach(item -> setDifficulty(item, RemappedHardnesses.get(item.getBlock(), world) * 100));
+        BLOCK_ITEMS.forEach(item -> setDifficulty(item, BlockHardness.get(item.getBlock(), world) * 100));
     }
 
     private void initItemHasNoRecipe() {

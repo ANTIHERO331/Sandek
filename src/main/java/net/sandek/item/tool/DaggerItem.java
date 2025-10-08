@@ -7,13 +7,12 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.SwordItem;
 import net.minecraft.item.ToolMaterial;
-import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.UseAction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
 
 public class DaggerItem extends SwordItem {
     public DaggerItem(ToolMaterial toolMaterial, Settings settings) {
@@ -22,7 +21,7 @@ public class DaggerItem extends SwordItem {
 
     @Override
     public boolean postMine(ItemStack stack, World world, BlockState state, BlockPos pos, LivingEntity miner) {
-        stack.damage((int) (RemappedHardnesses.get(state, world) * 100), miner, EquipmentSlot.MAINHAND);
+        stack.damage((int) (BlockHardness.get(state, world) * 100), miner, EquipmentSlot.MAINHAND);
         return true;
     }
 

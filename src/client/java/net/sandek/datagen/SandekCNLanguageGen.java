@@ -128,6 +128,7 @@ class SandekCNLanguageGen extends FabricLanguageProvider {
         }
         translationBuilder.add("item.silver_armor.special_effect", "减少来自亡灵的伤害");
         translationBuilder.add("campfire.fuel_too_much", "添加了过多燃料");
+        translationBuilder.add("bed.block_not_safe", "方块的动静把你惊醒");
 
         translationBuilder.add(SandekItems.FLINT_SHARD, "燧石碎片");
         translationBuilder.add(SandekItems.OBSIDIAN_SHARD, "黑曜石碎片");
@@ -146,10 +147,13 @@ class SandekCNLanguageGen extends FabricLanguageProvider {
         translationBuilder.add(SandekItems.RAW_SILVER, "粗银");
         translationBuilder.add(SandekItems.RAW_MITHRIL, "粗秘银");
         translationBuilder.add(SandekItems.MANURE, "粪");
-        translationBuilder.add(SandekItems.SALAD, "沙拉");
+        translationBuilder.add(SandekItems.LETTUCE, "野菜");
+        translationBuilder.add(SandekItems.WILD_GARNISH, "野味装食");
         translationBuilder.add(SandekItems.MILK_BOWL, "牛奶碗");
         translationBuilder.add(SandekItems.WATER_BOWL, "水碗");
         translationBuilder.add(SandekItems.CHEESE, "奶酪");
+        translationBuilder.add(SandekItems.RAW_BONE_STEW, "生骨肉汤");
+        translationBuilder.add(SandekItems.BONE_STEW, "熟骨肉汤");
 
         Registries.ITEM.forEach(item -> {
             if (Objects.equals(Registries.ITEM.getId(item).getNamespace(), Sandek.ID)) {

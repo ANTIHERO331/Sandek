@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 350,
+  "experience": 3.0,
+  "ingredient": {
+    "item": "sandek:raw_bone_stew"
+  },
+  "result": {
+    "id": "sandek:bone_stew"
+  }
+}

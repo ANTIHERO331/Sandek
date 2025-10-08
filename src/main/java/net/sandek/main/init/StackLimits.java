@@ -109,6 +109,7 @@ public class StackLimits {
         add(SEEDS, 64);
         add(WHEAT, 32);
         add(BREAD, 16);
+        add(POTATO, 32);
         add(PAINTING, 32);
         add(PAPER, 64);
         add(ConventionalItemTags.BRICKS, 8);

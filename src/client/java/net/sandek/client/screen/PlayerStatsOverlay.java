@@ -65,7 +65,6 @@ public class PlayerStatsOverlay implements Drawable, Element, Selectable {
             context.getMatrices().translate(0, 0, 800);
 //            context.enableScissor(ovelayX, overlayY, width, height);
 
-            context.fill(ovelayX, overlayY, ovelayX + width, overlayY + height, 0xFFFFFFFF);
             InventoryScreen.drawEntity(context, 26, 8, 75, 78, 30, 0.0625F, mouseX, mouseY, player);
             context.drawGuiTexture(HOTBAR_TEXTURE, 30, 30, 39, 39);
 

@@ -2,17 +2,19 @@ package net.sandek.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.data.server.recipe.CookingRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.RecipeExporter;
 import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.Items;
+import net.minecraft.predicate.item.ItemPredicate;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.ItemTags;
+import net.sandek.tags.SandekItemTags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -307,22 +309,38 @@ class SandekRecipeGen extends FabricRecipeProvider {
 //        offerToolbench(exporter, Items.IRON_INGOT, Items.MANGROVE_LOG, MANGROVE_IRON_CRAFTING_TABLE);
 //        offerToolbench(exporter, Items.IRON_INGOT, Items.CRIMSON_STEM, CRIMSON_IRON_CRAFTING_TABLE);
 //        offerToolbench(exporter, Items.IRON_INGOT, Items.WARPED_STEM, WARPED_IRON_CRAFTING_TABLE);
+//
+//        ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, SINEW, 4)
+//                .input(LEATHER)
+//                .group("sinew")
+//                .criterion("has_leather", conditionsFromItem(LEATHER))
+//                .offerTo(exporter);
+//        offerFurnace(exporter, CLAY_BALL, CLAY_OVEN);
+//        offerFurnace(exporter, TERRACOTTA, TERRACOTTA_OVEN);
+//        offerFurnace(exporter, COBBLESTONE, STONE_FURNACE);
+//        offerFurnace(exporter, GRANITE, GRANITE_FURNACE);
+//        offerFurnace(exporter, DIORITE, DIORITE_FURNACE);
+//        offerFurnace(exporter, ANDESITE, ANDESITE_FURNACE);
+//        offerFurnace(exporter, NETHERRACK, NETHERRACK_FURNACE);
+//        offerFurnace(exporter, COBBLED_DEEPSLATE, DEEPSLATE_FURNACE);
+//        offerFurnace(exporter, OBSIDIAN, OBSIDIAN_FURNACE);
+//        offerFurnace(exporter, BASALT, BASALT_FURNACE);
 
-        ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, SINEW, 4)
-                .input(LEATHER)
-                .group("sinew")
-                .criterion("has_leather", conditionsFromItem(LEATHER))
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, WILD_GARNISH)
+                .input(WHEAT_SEEDS)
+                .input(Ingredient.fromTag(SandekItemTags.WILD_GARNISH_FOODS), 2)
+                .input(BOWL)
+                .criterion("has_wild_foods", conditionsFromTag(SandekItemTags.WILD_GARNISH_FOODS))
                 .offerTo(exporter);
-        offerFurnace(exporter, CLAY_BALL, CLAY_OVEN);
-        offerFurnace(exporter, TERRACOTTA, TERRACOTTA_OVEN);
-        offerFurnace(exporter, COBBLESTONE, STONE_FURNACE);
-        offerFurnace(exporter, GRANITE, GRANITE_FURNACE);
-        offerFurnace(exporter, DIORITE, DIORITE_FURNACE);
-        offerFurnace(exporter, ANDESITE, ANDESITE_FURNACE);
-        offerFurnace(exporter, NETHERRACK, NETHERRACK_FURNACE);
-        offerFurnace(exporter, COBBLED_DEEPSLATE, DEEPSLATE_FURNACE);
-        offerFurnace(exporter, OBSIDIAN, OBSIDIAN_FURNACE);
-        offerFurnace(exporter, BASALT, BASALT_FURNACE);
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, RAW_BONE_STEW)
+                .input(BEEF)
+                .input(Ingredient.ofItems(BEEF, MUTTON), 2)
+                .input(WATER_BOWL)
+                .criterion("has_stew_meat", conditionsFromItemPredicates(ItemPredicate.Builder.create().items(BEEF, MUTTON).build()))
+                .offerTo(exporter);
+        CookingRecipeJsonBuilder.createCampfireCooking(Ingredient.ofItems(RAW_BONE_STEW), RecipeCategory.FOOD, BONE_STEW, 3, 350)
+                .criterion("has_bone_stew", conditionsFromItem(RAW_BONE_STEW))
+                .offerTo(exporter);
     }
 
     public static void offerFurnace(RecipeExporter exporter, ItemConvertible input, ItemConvertible output) {
@@ -331,6 +349,7 @@ class SandekRecipeGen extends FabricRecipeProvider {
                 .pattern("###")
                 .pattern("# #")
                 .pattern("###")
+                .group("furnace")
                 .criterion("has_" + Registries.ITEM.getId(input.asItem()).getPath(), conditionsFromItem(input))
                 .offerTo(exporter);
     }

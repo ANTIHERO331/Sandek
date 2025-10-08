@@ -4,7 +4,8 @@ import net.minecraft.block.Block;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.item.*;
 import net.minecraft.registry.entry.RegistryEntry;
-import net.sandek.entity.player.SandekNutritionManager;
+import net.sandek.component.NutritionComponent;
+import net.sandek.component.SandekComponentTypes;
 import net.sandek.item.armor.ExtraArmorMaterials;
 import net.sandek.item.tool.*;
 
@@ -30,10 +31,8 @@ public class ItemFactory {
         return new BlockItem(block, new Item.Settings().maxCount(maxCount));
     }
 
-    public static Item createFood(int maxCount, FoodComponent foodComponent, SandekNutritionManager.FoodNutritions foodNutritions) {
-        Item item = createWith(maxCount, settings -> settings.food(foodComponent));
-        SandekNutritionManager.addNutritions(item, foodNutritions);
-        return item;
+    public static Item createFood(int maxCount, FoodComponent foodComponent, NutritionComponent foodNutrition) {
+        return createWith(maxCount, settings -> settings.food(foodComponent).component(SandekComponentTypes.NUTRITION, foodNutrition));
     }
 
     public static SwordItem createSword(ToolMaterial material) {
@@ -100,11 +99,11 @@ public class ItemFactory {
         return new ArmorItem(material, ArmorItem.Type.BOOTS, new Item.Settings().maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(ExtraArmorMaterials.DurabilityMultipliers.get(material))));
     }
 
-    public static ShearsItem createShears(ToolMaterial material) {
+    public static ShearsToolItem createShears(ToolMaterial material) {
         return createShears(material, settings -> settings);
     }
 
-    public static ShearsItem createShears(ToolMaterial material, UnaryOperator<Item.Settings> settingFunction) {
-        return new ShearsItem(settingFunction.apply(new Item.Settings().maxDamage(material.getDurability() * 2)));
+    public static ShearsToolItem createShears(ToolMaterial material, UnaryOperator<Item.Settings> settingFunction) {
+        return new ShearsToolItem(material, settingFunction.apply(new Item.Settings().maxDamage(material.getDurability() * 2)));
     }
 }

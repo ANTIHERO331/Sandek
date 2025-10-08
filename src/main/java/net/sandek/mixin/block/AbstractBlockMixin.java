@@ -9,7 +9,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.resource.featuretoggle.ToggleableFeature;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.BlockView;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
 import net.sandek.main.registry.SandekRegistries;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class AbstractBlockMixin implements ToggleableFeature {
     @ModifyVariable(method = "calcBlockBreakingDelta", at = @At("STORE"), name = "f")
     private float sandek$multiplyHardness(float value, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) BlockView world, @Local(argsOnly = true) BlockPos pos) {
-        return RemappedHardnesses.get(state, world, pos) * 20;
+        return BlockHardness.get(state, world, pos) * 20;
     }
 
     @ModifyVariable(method = "calcBlockBreakingDelta", at = @At("STORE"), name = "i")
@@ -31,7 +31,7 @@ public abstract class AbstractBlockMixin implements ToggleableFeature {
     @ModifyReturnValue(method = "calcBlockBreakingDelta", at = @At("TAIL"))
     private float sandek$modifyDelta(float original, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) PlayerEntity player) {
         if (!player.canHarvest(state)) return 0;
-        return RemappedHardnesses.isPortable(state) ? original / 0.4f : original;
+        return BlockHardness.isPortable(state) ? original / 0.4f : original;
     }
 
     @Mixin(AbstractBlock.AbstractBlockState.class)

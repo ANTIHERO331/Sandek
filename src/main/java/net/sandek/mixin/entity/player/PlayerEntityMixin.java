@@ -18,12 +18,12 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.HungerManager;
-import net.minecraft.entity.player.PlayerAbilities;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.*;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.registry.tag.EntityTypeTags;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
@@ -34,18 +34,16 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.sandek.api.HungerAccessor;
-import net.sandek.api.ListIterator;
 import net.sandek.api.PlayerDataAccessor;
 import net.sandek.api.TickedUsage;
 import net.sandek.block.BlockHarvestLevels;
+import net.sandek.component.NutritionComponent;
+import net.sandek.component.type.VanillaFoodNutritions;
 import net.sandek.crafting.CraftingHandler;
 import net.sandek.entity.player.SandekNutritionManager;
-import net.sandek.item.armor.ExtraArmorMaterials;
-import net.sandek.item.tool.ExtraToolMaterials;
+import net.sandek.item.Parryable;
+import net.sandek.item.tool.*;
 import net.sandek.main.init.SandekInteractionRangeManager;
-import net.sandek.item.tool.BattleaxeItem;
-import net.sandek.item.tool.DaggerItem;
-import net.sandek.item.tool.HammerItem;
 import net.sandek.main.Sandek;
 import net.sandek.screen.CraftingDataDelegate;
 import org.spongepowered.asm.mixin.Final;
@@ -78,7 +76,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Shadow public abstract ItemStack getEquippedStack(EquipmentSlot slot);
 
-    @Shadow @Final private PlayerAbilities abilities;
+    @Shadow public int totalExperience;
     @Unique
     private final SandekNutritionManager sandek$nutritionManager = new SandekNutritionManager();
     @Unique
@@ -89,12 +87,6 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     private int sandek$lastUsedTicks;
     @Unique
     private int sandek$maxHealth = 6;
-    @Unique
-    private int sandek$iteratorTicks = 0;
-    @Unique
-    private final ListIterator<HostileEntity> sandek$hostileEntities$iterator = ListIterator.create(hostileEntity -> hostileEntity.setTarget(this));
-    @Unique
-    private final EquipmentSlot[] sandek$armorSlots = new EquipmentSlot[]{EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
 
     protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, World world) {
         super(entityType, world);
@@ -107,7 +99,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/HungerManager;update(Lnet/minecraft/entity/player/PlayerEntity;)V"))
     private void sandek$tickNutritionManager(CallbackInfo ci) {
-//        sandek$nutritionManager.update((PlayerEntity) (Object) this);
+        sandek$nutritionManager.update((PlayerEntity) (Object) this);
 
         var attribute = getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
         if (attribute != null) {
@@ -117,15 +109,8 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         }
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
-    private void sandek$tickMobNotifier(CallbackInfo ci) {
-        if (!sandek$hostileEntities$iterator.isEmpty()) {
-            sandek$hostileEntities$iterator.tick();
-
-            if (sandek$hostileEntities$iterator.isFinished()) {
-                sandek$hostileEntities$iterator.clear();
-            }
-        }
+    @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;wakeUp(ZZ)V"))
+    private void sandek$invalidate(PlayerEntity instance, boolean skipSleepTimer, boolean updateSleepingPlayers) {
     }
 
     @Inject(method = "getNextLevelExperience", at = @At(value = "HEAD"), cancellable = true)
@@ -142,10 +127,6 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     private boolean sandek$canHarvest(boolean original, @Local(argsOnly = true) BlockState state) {
         if (!getMainHandStack().isDamageable()) return BlockHarvestLevels.canBareMine(state.getBlock());
         return this.inventory.getMainHandStack().isSuitableFor(state);
-    }
-
-    @Inject(method = "attack", at = @At(value = "HEAD"))
-    private void sandek$checkAttackDamage(Entity target, CallbackInfo ci) {
     }
 
     @ModifyVariable(method = "attack", at = @At(value = "STORE", ordinal = 0), name = "f")
@@ -172,11 +153,11 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     @Expression("vec3d = target.getVelocity()")
     @ModifyVariable(method = "attack", at = @At("MIXINEXTRAS:EXPRESSION"), name = "i")
     private float sandek$applyDaggerDamage(float value, @Local(argsOnly = true) Entity target) {
-        if (target instanceof HostileEntity mobEntity && getMainHandStack().getItem() instanceof DaggerItem) {
-            if (mobEntity.getTarget() == null || mobEntity.getTarget() == this) {
+        if (target instanceof HostileEntity mobEntity && getMainHandStack().getItem() instanceof DaggerItem && !(getMainHandStack().getItem() instanceof KnifeItem)) {
+            if (mobEntity.getTarget() == null || mobEntity.getTarget() != this || !mobEntity.canSee(mobEntity.getTarget())) {
                 this.getWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, this.getSoundCategory(), 1.0F, 1.0F);
                 this.addCritParticles(target);
-                return value * 10;
+                return value * 2.5f;
             }
         }
         return value;
@@ -198,17 +179,13 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         ((HungerAccessor) hungerManager).setHealTickTimer(0);
     }
 
-    @ModifyVariable(method = "damage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;dropShoulderEntities()V"), argsOnly = true, index = 2)
-    private float sandek$modifyDamageAmount(float amount) {
-        float decrementAmount = 0;
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (getEquippedStack(slot).getItem() instanceof ArmorItem armorItem && armorItem.getMaterial() == ExtraArmorMaterials.SILVER) {
-                decrementAmount += 2.5f;
+    @ModifyVariable(method = "applyDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;applyArmorToDamage(Lnet/minecraft/entity/damage/DamageSource;F)F"), argsOnly = true)
+    private float sandek$applyParryToDamage(float amount, @Local(argsOnly = true) DamageSource source) {
+        ItemStack stack = getStackInHand(getActiveHand());
+        if (isUsingItem() && !source.isIn(DamageTypeTags.BYPASSES_SHIELD) && !(stack.getItem() instanceof ShieldItem)) {
+            if (blockedByShield(source) && stack.getItem() instanceof Parryable parryable) {
+                return amount * (1 - parryable.getDamageDecreaseRate(source.getAttacker()));
             }
-        }
-
-        if (decrementAmount > 0) {
-            return amount - decrementAmount;
         }
         return amount;
     }
@@ -236,8 +213,15 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         }
     }
 
+    @Inject(method = "getXpToDrop", at = @At("HEAD"), cancellable = true)
+    private void sandek$getXpToDrop(CallbackInfoReturnable<Integer> cir) {
+        int i = this.totalExperience / 3;
+        if (i < 20) i = 20;
+        cir.setReturnValue(i);
+    }
+
     @ModifyVariable(method = "addExhaustion", at = @At("HEAD"), argsOnly = true)
-    private float sandek$applyMultiplier(float value) {
+    private float sandek$applyExhaustionMultiplier(float value) {
         RegistryEntry<Biome> biomeAtPlayer = getWorld().getBiome(getBlockPos());
         if (isTouchingWater()) {
             if (biomeAtPlayer.isIn(ConventionalBiomeTags.IS_ICY))
@@ -260,11 +244,11 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Inject(method = "eatFood", at = @At("HEAD"))
     private void sandek$eatOther(World world, ItemStack stack, FoodComponent foodComponent, CallbackInfoReturnable<ItemStack> cir) {
-        SandekNutritionManager.FoodNutritions foodNutritions = SandekNutritionManager.getNutritions(stack.getItem());
-        if (foodNutritions == null) return;
+        NutritionComponent foodNutrition = VanillaFoodNutritions.getNutritions(stack);
+        if (foodNutrition == null) return;
 
-        sandek$nutritionManager.replenish(foodNutritions);
-        if (sandek$nutritionManager.getGlycemia() >= 360 && foodNutritions.sugar() > 20) {
+        sandek$nutritionManager.replenish(foodNutrition);
+        if (sandek$nutritionManager.getGlycemia() >= 360 && foodNutrition.sugar() > 20) {
             StatusEffectInstance nauseaEffect = new StatusEffectInstance(StatusEffects.NAUSEA, 4000, 2);
             addStatusEffect(nauseaEffect);
         }
@@ -277,7 +261,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
                 : 0;
         if (isCreative() || isSpectator()) d = 4;
         if (getAttributeBaseValue(EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE) == 4.5) {
-            return 2.75 + d;
+            return 2.8 + d;
         } else {
             return original;
         }
@@ -323,10 +307,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     protected void consumeItem() {
         super.consumeItem();
 
-        if (!getWorld().isClient && !isCreative()) {
-            sandek$hostileEntities$iterator.addAll(getWorld().getEntitiesByClass(HostileEntity.class, getBoundingBox(getPose()).expand(16, 8, 16),
-                    hostileEntity -> hostileEntity.getTarget() == null));
-        }
+        this.sandek$resetLastUsedTicks();
     }
 
     @Override

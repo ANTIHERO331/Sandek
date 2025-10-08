@@ -1,17 +1,13 @@
 package net.sandek.mixin.server;
 
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.minecraft.entity.player.HungerManager;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.profiler.Profiler;
 import net.minecraft.world.World;
-import net.sandek.api.PlayerDataAccessor;
 import net.sandek.block.BlockHarvestLevels;
-import net.sandek.block.RemappedHardnesses;
+import net.sandek.block.BlockHardness;
 import net.sandek.block.entity.CampfireTickingHandler;
-import net.sandek.crafting.CraftingHandler;
 import net.sandek.crafting.ItemDifficulty;
 import net.sandek.crafting.RecipeProperties;
 import net.sandek.item.fuel.HeatLevels;
@@ -26,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.function.BooleanSupplier;
-
 @Mixin(MinecraftServer.class)
 public abstract class MinecraftServerMixin {
     @Shadow @Nullable public abstract ServerWorld getWorld(RegistryKey<World> key);
@@ -40,7 +34,7 @@ public abstract class MinecraftServerMixin {
         long time = System.currentTimeMillis();
 
         ServerWorld world = getWorld(World.OVERWORLD);
-        RemappedHardnesses.load(() -> {});
+        BlockHardness.load(() -> {});
         StackLimits.load();
         BlockHarvestLevels.load();
         RecipeProperties.load();
@@ -57,7 +51,7 @@ public abstract class MinecraftServerMixin {
     private void sandek$unloadCustom(CallbackInfo ci) {
         Sandek.LOGGER.info("Unloading sandek world modification");
 
-        RemappedHardnesses.unload();
+        BlockHardness.unload();
         StackLimits.unload();
         BlockHarvestLevels.unload();
         RecipeProperties.unload();

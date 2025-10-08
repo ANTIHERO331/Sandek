@@ -5,7 +5,7 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 
-public class SandekItemDurabilityManager {
+public class VanillaItemDurabilityModifier {
     public static void bootstrap() {}
 
     public static void register(Item item, int maxDamage) {

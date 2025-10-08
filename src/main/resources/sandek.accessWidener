@@ -18,3 +18,4 @@ accessible field net/minecraft/block/entity/AbstractFurnaceBlockEntity matchGett
 accessible field net/minecraft/item/Item$Settings COMPONENT_MAP_INTERNER Lcom/google/common/collect/Interner;
 accessible method net/minecraft/screen/ScreenHandler insertItem (Lnet/minecraft/item/ItemStack;IIZ)Z
 accessible method net/minecraft/entity/mob/MobEntity prefersNewEquipment (Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+accessible method net/minecraft/entity/mob/MobEntity getAttackBox ()Lnet/minecraft/util/math/Box;

@@ -1,11 +1,13 @@
 package net.sandek.mixin.item;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.item.tooltip.TooltipType;
+import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.text.Text;
 import net.minecraft.util.*;
@@ -55,7 +57,15 @@ public abstract class AxeItemMixin extends MiningToolItem implements Parryable {
     }
 
     @Override
+    public float getMiningSpeed(ItemStack stack, BlockState state) {
+        if (state.isIn(BlockTags.AXE_MINEABLE)) {
+            return super.getMiningSpeed(stack, state) * (state.isIn(BlockTags.LOGS) ? 2 : 3);
+        } else return super.getMiningSpeed(stack, state);
+    }
+
+    @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack, context, tooltip, type);
         tooltip.add(Text.translatable("tooltip.sandek.axe.critical_multiplier").formatted(Formatting.GRAY));
     }
 

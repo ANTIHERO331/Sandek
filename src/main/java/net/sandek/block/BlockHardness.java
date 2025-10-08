@@ -19,7 +19,7 @@ import static net.minecraft.block.Blocks.*;
 import static net.minecraft.registry.tag.BlockTags.*;
 import static net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags.*;
 
-public class RemappedHardnesses {
+public class BlockHardness {
     private static final List<Block> PORTABLE_BLOCKS = Lists.newArrayList();
 
     public static float get(Block block, BlockView world) {
