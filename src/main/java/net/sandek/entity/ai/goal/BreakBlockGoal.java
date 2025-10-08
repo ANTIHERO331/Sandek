@@ -36,7 +36,6 @@ import java.util.concurrent.CompletableFuture;
  * <a href="https://github.com/Insane96/EnhancedAI">EnhancedAI GitHub</a>
  */
 
-// TODO improve this, because it causes severe low tps.
 public class BreakBlockGoal extends Goal {
     private final HostileEntity mob;
     private final World world;
