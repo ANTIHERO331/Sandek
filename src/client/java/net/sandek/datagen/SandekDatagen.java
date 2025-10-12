@@ -12,7 +12,7 @@ public class SandekDatagen implements DataGeneratorEntrypoint {
 //        pack.addProvider(SandekRecipeGen::new);
 //        pack.addProvider(SandekBlockLootTableGen::new);
 //        pack.addProvider(SandekAdvancementGen::new);
-//        pack.addProvider(SandekModelGen::new);
+        pack.addProvider(SandekModelGen::new);
         pack.addProvider(SandekENLanguageGen::new);
         pack.addProvider(SandekCNLanguageGen::new);
     }

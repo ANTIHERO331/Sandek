@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
+import net.sandek.item.SandekItems;
 import net.sandek.main.Sandek;
 
 import java.util.Arrays;
@@ -93,31 +94,31 @@ class SandekModelGen extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(FLINT_SHARD, Models.GENERATED);
-        itemModelGenerator.register(OBSIDIAN_SHARD, Models.GENERATED);
-        itemModelGenerator.register(EMERALD_SHARD, Models.GENERATED);
-        itemModelGenerator.register(DIAMOND_SHARD, Models.GENERATED);
-        itemModelGenerator.register(QUARTZ_SHARD, Models.GENERATED);
-        itemModelGenerator.register(SINEW, Models.GENERATED);
-        itemModelGenerator.register(COPPER_NUGGET, Models.GENERATED);
-        itemModelGenerator.register(SILVER_INGOT, Models.GENERATED);
-        itemModelGenerator.register(SILVER_NUGGET, Models.GENERATED);
-        itemModelGenerator.register(STEEL_INGOT, Models.GENERATED);
-        itemModelGenerator.register(STEEL_NUGGET, Models.GENERATED);
-        itemModelGenerator.register(MITHRIL_INGOT, Models.GENERATED);
-        itemModelGenerator.register(MITHRIL_NUGGET, Models.GENERATED);
-        itemModelGenerator.register(NETHERITE_NUGGET, Models.GENERATED);
-        itemModelGenerator.register(RAW_SILVER, Models.GENERATED);
-        itemModelGenerator.register(RAW_MITHRIL, Models.GENERATED);
-        itemModelGenerator.register(MANURE, Models.GENERATED);
-        itemModelGenerator.register(LETTUCE, Models.GENERATED);
-        itemModelGenerator.register(WILD_GARNISH, Models.GENERATED);
-        itemModelGenerator.register(MILK_BOWL, Models.GENERATED);
-        itemModelGenerator.register(WATER_BOWL, Models.GENERATED);
-        itemModelGenerator.register(CHEESE, Models.GENERATED);
-        itemModelGenerator.register(RAW_BONE_STEW, Models.GENERATED);
-        itemModelGenerator.register(BONE_STEW, Models.GENERATED);
-//
+//        itemModelGenerator.register(FLINT_SHARD, Models.GENERATED);
+//        itemModelGenerator.register(OBSIDIAN_SHARD, Models.GENERATED);
+//        itemModelGenerator.register(EMERALD_SHARD, Models.GENERATED);
+//        itemModelGenerator.register(DIAMOND_SHARD, Models.GENERATED);
+//        itemModelGenerator.register(QUARTZ_SHARD, Models.GENERATED);
+//        itemModelGenerator.register(SINEW, Models.GENERATED);
+//        itemModelGenerator.register(COPPER_NUGGET, Models.GENERATED);
+//        itemModelGenerator.register(SILVER_INGOT, Models.GENERATED);
+//        itemModelGenerator.register(SILVER_NUGGET, Models.GENERATED);
+//        itemModelGenerator.register(STEEL_INGOT, Models.GENERATED);
+//        itemModelGenerator.register(STEEL_NUGGET, Models.GENERATED);
+//        itemModelGenerator.register(MITHRIL_INGOT, Models.GENERATED);
+//        itemModelGenerator.register(MITHRIL_NUGGET, Models.GENERATED);
+//        itemModelGenerator.register(NETHERITE_NUGGET, Models.GENERATED);
+//        itemModelGenerator.register(RAW_SILVER, Models.GENERATED);
+//        itemModelGenerator.register(RAW_MITHRIL, Models.GENERATED);
+//        itemModelGenerator.register(MANURE, Models.GENERATED);
+//        itemModelGenerator.register(LETTUCE, Models.GENERATED);
+//        itemModelGenerator.register(WILD_GARNISH, Models.GENERATED);
+//        itemModelGenerator.register(MILK_BOWL, Models.GENERATED);
+//        itemModelGenerator.register(WATER_BOWL, Models.GENERATED);
+//        itemModelGenerator.register(CHEESE, Models.GENERATED);
+//        itemModelGenerator.register(RAW_BONE_STEW, Models.GENERATED);
+//        itemModelGenerator.register(BONE_STEW, Models.GENERATED);
+
 //        itemModelGenerator.register(FLINT_HATCHET, Models.HANDHELD);
 //        itemModelGenerator.register(FLINT_AXE, Models.HANDHELD);
 //        itemModelGenerator.register(FLINT_SHOVEL, Models.HANDHELD);
@@ -198,6 +199,7 @@ class SandekModelGen extends FabricModelProvider {
 //        itemModelGenerator.register(STEEL_SHEARS, Models.HANDHELD);
 //        itemModelGenerator.register(MITHRIL_SHEARS, Models.HANDHELD);
 //        itemModelGenerator.register(NETHERITE_SHEARS, Models.HANDHELD);
+        itemModelGenerator.register(DEBUG_CAPSULE, Models.GENERATED);
     }
 
     public static TextureMap withCustomTop(Block custom, Block block) {
