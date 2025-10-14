@@ -20,7 +20,6 @@ import java.util.function.UnaryOperator;
 import static net.sandek.item.ItemFactory.*;
 
 public class SandekItems {
-    public static final Item DEBUG_CAPSULE = register("debug_capsule", new Item(new Item.Settings().maxCount(64).rarity(Rarity.EPIC).food(SandekFoodComponents.DEBUG_CAPSULE).component(SandekComponentTypes.NUTRITION, SandekNutritionComponents.DEBUG_CAPSULE).fireproof()));
     public static final Item FLINT_SHARD = register("flint_shard", createNormal(64));
     public static final Item OBSIDIAN_SHARD = register("obsidian_shard", createNormal(64));
     public static final Item EMERALD_SHARD = register("emerald_shard", createNormal(64));

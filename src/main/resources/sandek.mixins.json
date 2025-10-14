@@ -8,6 +8,7 @@
     "block.BedBlockMixin",
     "block.CampfireBlockMixin",
     "block.FallingBlockMixin",
+    "block.GrateBlockMixin",
     "block.LeavesBlockMixin",
     "block.entity.AbstractFurnaceBlockEntityMixin",
     "block.entity.CampfireBlockEntityMixin",

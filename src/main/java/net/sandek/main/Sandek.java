@@ -1,6 +1,7 @@
 package net.sandek.main;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.sandek.block.SandekBlocks;
 import net.sandek.block.SandekReplaceableBlocks;
 import net.sandek.block.entity.SandekBlockEntityTypes;
@@ -16,6 +17,7 @@ import net.sandek.item.SandekItems;
 import net.sandek.item.food.VanillaFoodItems;
 import net.sandek.item.tool.ExtraToolMaterials;
 import net.sandek.main.config.SandekConfig;
+import net.sandek.main.debug.DebuggingContext;
 import net.sandek.main.registry.SandekEventHandler;
 import net.sandek.network.payload.SandekPayloadTypes;
 import net.sandek.screen.SandekScreenHandlerTypes;
@@ -33,6 +35,10 @@ public class Sandek implements ModInitializer {
     @Override
     public void onInitialize() {
         SandekConfig.load();
+
+        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            DebuggingContext.init();
+        }
 
         ExtraToolMaterials.HarvestLevels.init();
         ExtraToolMaterials.VanillaDurabilityModify.init();
