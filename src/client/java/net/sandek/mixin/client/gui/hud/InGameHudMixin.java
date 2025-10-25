@@ -5,13 +5,23 @@ import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.MathHelper;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(InGameHud.class)
 public abstract class InGameHudMixin {
+    @Unique
+    private int sandek$cachedExpLevel = -1;
+    @Unique
+    private int sandek$cachedHungerCount = -1;
+
     @ModifyConstant(method = "renderFood", constant = @Constant(intValue = 10))
     private int sandek$getMaxHunger(int constant, @Local(argsOnly = true) PlayerEntity player) {
-        return Math.min(10, 3 + Math.max(0, MathHelper.floor(player.experienceLevel / 5f)));
+        if (sandek$cachedExpLevel != player.experienceLevel) {
+            sandek$cachedExpLevel = player.experienceLevel;
+            sandek$cachedHungerCount = Math.min(10, 6 - player.getWorld().getLevelProperties().getDifficulty().getId() + Math.max(0, MathHelper.floor(player.experienceLevel / 5f)));
+        }
+        return sandek$cachedHungerCount;
     }
 }

@@ -31,13 +31,16 @@ public class BlockHardness {
     }
 
     public static float get(BlockState state, BlockView world, BlockPos pos) {
-        if (state.getHardness(world, pos) == -1) return -1;
+        float f = state.getHardness(world, pos);
+        if (f == -1) return -1;
         Block block = state.getBlock();
         if (SandekRegistries.isRegistryContainsKey(SandekRegistries.REMAPPED_BLOCK_HARDNESS, block)) {
-            state.getHardness(world, pos);
-            return SandekRegistries.REMAPPED_BLOCK_HARDNESS.get(block);
+            f = SandekRegistries.REMAPPED_BLOCK_HARDNESS.get(block);
         }
-        return state.getHardness(world, pos);
+        if (isPortable(state)) {
+            f *= 0.4f;
+        }
+        return f;
     }
 
     public static void add(Block block, float hardness) {

@@ -48,9 +48,9 @@ public abstract class HungerManagerMixin implements HungerAccessor {
     @Inject(method = "update", at = @At(value = "HEAD"))
     private void sandek$updateMaxHungerManager(PlayerEntity player, CallbackInfo ci) {
         addExhaustion(0.00008f);
-        if (player.age % 8000 == 0) setFoodLevel(getFoodLevel() - 1);
+        if (player.age != 0 && player.age % 8000 == 0) setFoodLevel(getFoodLevel() - 1);
 
-        sandek$maxHunger = Math.min(20, 6 + 2 * Math.max(0, MathHelper.floor(player.experienceLevel / 5f)));
+//        sandek$maxHunger = Math.min(20, 6 + 2 * Math.max(0, MathHelper.floor(player.experienceLevel / 5f)));
 
         if (foodLevel > sandek$maxHunger) foodLevel = sandek$maxHunger;
         if (saturationLevel > sandek$maxHunger) saturationLevel = sandek$maxHunger;
@@ -80,16 +80,6 @@ public abstract class HungerManagerMixin implements HungerAccessor {
         return sandek$maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * Math.max(0, MathHelper.floor(level / 5f)));
     }
 
-    @Inject(method = "readNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/HungerManager;foodLevel:I"))
-    private void sandek$readData(NbtCompound nbt, CallbackInfo ci) {
-        sandek$maxHunger = nbt.getInt(MAX_HUNGER_KEY);
-    }
-
-    @Inject(method = "writeNbt", at = @At(value = "HEAD"))
-    private void sandek$saveData(NbtCompound nbt, CallbackInfo ci) {
-        nbt.putInt(MAX_HUNGER_KEY, sandek$maxHunger);
-    }
-
     @ModifyReturnValue(method = "isNotFull", at = @At(value = "TAIL"))
     private boolean sandek$isNotFull(boolean original) {
         return this.foodLevel < sandek$maxHunger || this.saturationLevel < sandek$maxExhaustion;
@@ -103,6 +93,11 @@ public abstract class HungerManagerMixin implements HungerAccessor {
     @Override
     public int getMaxHunger() {
         return sandek$maxHunger;
+    }
+
+    @Override
+    public void setMaxHunger(int maxHunger) {
+        this.sandek$maxHunger = maxHunger;
     }
 
     @Override

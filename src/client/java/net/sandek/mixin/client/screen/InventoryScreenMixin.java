@@ -146,20 +146,20 @@ public abstract class InventoryScreenMixin extends AbstractInventoryScreen<Playe
             return;
         }
 
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE && statsOverlay.canShow) {
-            statsOverlay.canShow = false;
-            cir.setReturnValue(true);
-        }
+//        if (keyCode == GLFW.GLFW_KEY_ESCAPE && statsOverlay.canShow) {
+//            statsOverlay.canShow = false;
+//            cir.setReturnValue(true);
+//        }
     }
 
-    @Inject(method = "mouseClicked", at = @At("HEAD"))
-    private void sandek$clickPlayer(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
-        if (!this.client.interactionManager.hasCreativeInventory()
-                && button == GLFW.GLFW_MOUSE_BUTTON_LEFT
-                && isPointWithinBounds(this.x + 26, this.y + 8, 49, 70, this.x + mouseX, this.y + mouseY)) {
-            statsOverlay.open();
-        }
-    }
+//    @Inject(method = "mouseClicked", at = @At("HEAD"))
+//    private void sandek$clickPlayer(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
+//        if (!this.client.interactionManager.hasCreativeInventory()
+//                && button == GLFW.GLFW_MOUSE_BUTTON_LEFT
+//                && isPointWithinBounds(this.x + 26, this.y + 8, 49, 70, this.x + mouseX, this.y + mouseY)) {
+//            statsOverlay.open();
+//        }
+//    }
 
     @Override
     protected List<Text> getTooltipFromItem(ItemStack stack) {

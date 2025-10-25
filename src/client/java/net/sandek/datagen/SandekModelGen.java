@@ -199,7 +199,6 @@ class SandekModelGen extends FabricModelProvider {
 //        itemModelGenerator.register(STEEL_SHEARS, Models.HANDHELD);
 //        itemModelGenerator.register(MITHRIL_SHEARS, Models.HANDHELD);
 //        itemModelGenerator.register(NETHERITE_SHEARS, Models.HANDHELD);
-        itemModelGenerator.register(DEBUG_CAPSULE, Models.GENERATED);
     }
 
     public static TextureMap withCustomTop(Block custom, Block block) {

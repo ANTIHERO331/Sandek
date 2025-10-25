@@ -12,7 +12,6 @@ import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.recipe.RecipeType;
 import net.minecraft.screen.CraftingScreenHandler;
 import net.minecraft.screen.PlayerScreenHandler;
-import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.CraftingResultSlot;
 import net.minecraft.screen.slot.Slot;
@@ -39,7 +38,6 @@ public class CraftingHandler {
     public static final Logger LOGGER = LoggerFactory.getLogger(CraftingHandler.class);
     public static final Map<Identifier, CraftingProperties> CRAFTING_HISTORY = Maps.newLinkedHashMap();
     private final PlayerEntity player;
-    private final PropertyDelegate propertyDelegate;
     private BiConsumer<ItemStack, SlotActionType> moveStackFunction = null;
     private ScreenHandler openedScreenHandler;
     private int currentCraftingTableLevel = 0;
@@ -55,10 +53,9 @@ public class CraftingHandler {
     private RecipeEntry<CraftingRecipe> currentActiveRecipe = null;
     private SlotActionType slotActionType = null;
 
-    public CraftingHandler(PlayerEntity player, PropertyDelegate propertyDelegate) {
+    public CraftingHandler(PlayerEntity player) {
         this.player = player;
         this.openedScreenHandler = player.playerScreenHandler;
-        this.propertyDelegate = propertyDelegate;
     }
 
     public void tickCycle() {
@@ -238,13 +235,6 @@ public class CraftingHandler {
         this.paused = false;
         this.currentCraftingTableLevel = 0;
         this.currentActiveRecipeLevel = -1;
-//        resetPropertyDelegate();
-    }
-
-    public void resetPropertyDelegate() {
-        for (int i = 0; i < propertyDelegate.size(); i++) {
-            propertyDelegate.set(i, 0);
-        }
     }
 
     public boolean getCraftingFlag() {

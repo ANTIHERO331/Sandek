@@ -40,12 +40,11 @@ public abstract class ItemStackMixin implements ComponentHolder {
         return original;
     }
 
-    @ModifyReturnValue(method = "isSuitableFor", at = @At(value = "TAIL"))
-    private boolean sandek$checkHarvestLevel(boolean original, @Local(argsOnly = true) BlockState state) {
-        if (!state.isToolRequired()) return true;
-
-        if (getItem() instanceof MiningToolItem toolItem)
-            return state.isIn(((EffectiveBlocksAccessor) toolItem).sandek$getEffectiveBlocks()) && BlockHarvestLevels.canMine(toolItem, state.getBlock());
-        return original;
-    }
+//    @ModifyReturnValue(method = "isSuitableFor", at = @At(value = "TAIL"))
+//    private boolean sandek$checkHarvestLevel(boolean original, @Local(argsOnly = true) BlockState state) {
+//        if (getItem() instanceof MiningToolItem toolItem)
+//            return original && state.isIn(((EffectiveBlocksAccessor) toolItem).sandek$getEffectiveBlocks()) && BlockHarvestLevels.canMine(toolItem, state.getBlock());
+//
+//        return BlockHarvestLevels.canBareMine(state.getBlock());
+//    }
 }

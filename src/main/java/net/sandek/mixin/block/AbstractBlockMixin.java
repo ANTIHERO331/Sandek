@@ -18,11 +18,6 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(AbstractBlock.class)
 public abstract class AbstractBlockMixin implements ToggleableFeature {
-    @ModifyVariable(method = "calcBlockBreakingDelta", at = @At("STORE"), name = "f")
-    private float sandek$multiplyHardness(float value, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) BlockView world, @Local(argsOnly = true) BlockPos pos) {
-        return BlockHardness.get(state, world, pos) * 20;
-    }
-
     @ModifyVariable(method = "calcBlockBreakingDelta", at = @At("STORE"), name = "i")
     private int sandek$modifyDivisor(int value, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) PlayerEntity player) {
         return player.getHungerManager().getFoodLevel() > 0 || player.getHungerManager().getSaturationLevel() > 0 ? 30 : 100;
@@ -30,8 +25,7 @@ public abstract class AbstractBlockMixin implements ToggleableFeature {
 
     @ModifyReturnValue(method = "calcBlockBreakingDelta", at = @At("TAIL"))
     private float sandek$modifyDelta(float original, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) PlayerEntity player) {
-        if (!player.canHarvest(state)) return 0;
-        return BlockHardness.isPortable(state) ? original / 0.4f : original;
+        return player.canHarvest(state) ? original : 0;
     }
 
     @Mixin(AbstractBlock.AbstractBlockState.class)

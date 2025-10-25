@@ -172,6 +172,10 @@ class SandekCNLanguageGen extends FabricLanguageProvider {
         translationBuilder.add(SandekItems.STEEL_SHEARS, "钢剪");
         translationBuilder.add(SandekItems.MITHRIL_SHEARS, "秘银剪");
         translationBuilder.add(SandekItems.NETHERITE_SHEARS, "下界合金剪");
+        translationBuilder.add("difficulty.enabled.desc.1", "当前游戏内的难度设置已启用");
+        translationBuilder.add("difficulty.enabled.desc.2", "允许命令已开启，你可以更改难度。但是为保证连贯的游戏体验，模组不建议更改它。");
+        translationBuilder.add("difficulty.disabled.desc.1", "当前游戏内的难度设置已禁用");
+        translationBuilder.add("difficulty.disabled.desc.2", "你未开启允许命令。为了更改难度，你可能需要外部软件更改存档数据，但是不建议这样做。");
     }
 
     public String mergeArmorItemTranslation(ArmorItem armorItem) {

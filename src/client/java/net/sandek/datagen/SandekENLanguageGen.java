@@ -171,6 +171,10 @@ class SandekENLanguageGen extends FabricLanguageProvider {
         translationBuilder.add(SandekItems.STEEL_SHEARS, "Steel Shears");
         translationBuilder.add(SandekItems.MITHRIL_SHEARS, "Mithril Shears");
         translationBuilder.add(SandekItems.NETHERITE_SHEARS, "Netherite Shears");
+        translationBuilder.add("difficulty.enabled.desc.1", "Difficulty setting is Enabled");
+        translationBuilder.add("difficulty.enabled.desc.2", "Command is allowed, you can change difficulty. But to ensure fluent game experience, changing it is still not encouraged.");
+        translationBuilder.add("difficulty.disabled.desc.1", "Difficulty setting is Disabled");
+        translationBuilder.add("difficulty.disabled.desc.2", "You didn't allow command. To change difficulty, you may need a external program, but it is not encouraged.");
     }
 
     public String mergeArmorItemTranslation(ArmorItem armorItem) {

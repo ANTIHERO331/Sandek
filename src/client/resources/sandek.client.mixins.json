@@ -5,6 +5,7 @@
   "client": [
     "MinecraftClientMixin",
     "gui.hud.InGameHudMixin",
+    "gui.screen.option.OptionsScreenMixin",
     "network.ClientPlayerEntityMixin",
     "network.ClientPlayerInteractionManagerMixin",
     "screen.InventoryScreenMixin"
