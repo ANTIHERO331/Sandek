@@ -15,10 +15,11 @@ import net.sandek.main.Sandek;
 
 import java.util.UUID;
 
-public class PlayerPropertiesManager {
+public class PlayerPropertyManager {
     public static final String MAX_HEALTH_KEY = "MaxHealth";
     public static final String MAX_HUNGER_KEY = "MaxHunger";
     public static final String MAX_SATURATION_KEY = "MaxSaturation";
+    public static final String MAX_EXHAUSTION_KEY = "MaxExhaustion";
     private final PlayerEntity player;
     private final World world;
     private final UUID playerUuid;
@@ -26,9 +27,10 @@ public class PlayerPropertiesManager {
     private float maxHealth;
     private int maxHunger;
     private int maxSaturation;
+    private float maxExhaustion;
     private int cachedExperienceLevel = -1;
 
-    public PlayerPropertiesManager(PlayerEntity player) {
+    public PlayerPropertyManager(PlayerEntity player) {
         this.player = player;
         this.world = this.player.getWorld();
         this.playerUuid = this.player.getUuid();
@@ -41,22 +43,25 @@ public class PlayerPropertiesManager {
         this.maxHealth = f;
         this.maxHunger = f;
         this.maxSaturation = f;
+        this.maxExhaustion = 1.2f + (3 - world.getDifficulty().getId()) * 0.4f;
     }
 
     public void writeNbt(NbtCompound nbt) {
         nbt.putFloat(MAX_HEALTH_KEY, maxHealth);
         nbt.putByte(MAX_HUNGER_KEY, (byte) maxHunger);
         nbt.putByte(MAX_SATURATION_KEY, (byte) maxSaturation);
+        nbt.putFloat(MAX_EXHAUSTION_KEY, maxExhaustion);
     }
 
     public void readNbt(NbtCompound nbt) {
         maxHealth = nbt.getFloat(MAX_HEALTH_KEY);
         maxHunger = nbt.getByte(MAX_HUNGER_KEY);
         maxSaturation = nbt.getByte(MAX_SATURATION_KEY);
+        maxExhaustion = nbt.getFloat(MAX_EXHAUSTION_KEY);
     }
 
     public void updateProperties(int experienceLevel) {
-        if (cachedExperienceLevel != experienceLevel) {
+        if (cachedExperienceLevel == -1 || cachedExperienceLevel != experienceLevel) {
             cachedExperienceLevel = experienceLevel;
 
             HungerManager hungerManager = player.getHungerManager();
@@ -67,6 +72,7 @@ public class PlayerPropertiesManager {
                 this.maxHealth = calculated;
                 this.maxHunger = calculated;
                 this.maxSaturation = calculated;
+                this.maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * iterator);
 
                 var healthAttribute = player.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
                 if (healthAttribute != null) {
@@ -74,7 +80,10 @@ public class PlayerPropertiesManager {
                     if (player.getHealth() > player.getMaxHealth())
                         player.damage(world.getDamageSources().generic(), player.getHealth() - getMaxHealth());
                 }
-                ((HungerAccessor) hungerManager).setMaxHunger(maxHunger);
+                var hungerAccessor = (HungerAccessor) hungerManager;
+                hungerAccessor.setMaxHunger(maxHunger);
+                hungerAccessor.setMaxExhaustion(maxExhaustion);
+
                 if (hungerManager.getFoodLevel() > maxHunger) {
                     hungerManager.setFoodLevel(maxHunger);
                 }

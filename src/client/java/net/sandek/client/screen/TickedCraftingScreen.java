@@ -14,7 +14,7 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
-import net.sandek.network.payload.*;
+import net.sandek.network.payload.s2c.*;
 import net.sandek.screen.TickedCraftingScreenHandler;
 import org.lwjgl.glfw.GLFW;
 

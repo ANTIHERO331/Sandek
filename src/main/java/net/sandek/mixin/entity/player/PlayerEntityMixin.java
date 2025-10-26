@@ -24,7 +24,6 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.registry.tag.EntityTypeTags;
-import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.MathHelper;
@@ -35,16 +34,15 @@ import net.sandek.api.HungerAccessor;
 import net.sandek.api.PlayerDataAccessor;
 import net.sandek.api.TickedUsage;
 import net.sandek.block.BlockHardness;
-import net.sandek.block.BlockHarvestLevels;
+import net.sandek.block.BlockMiningLevel;
 import net.sandek.component.NutritionComponent;
 import net.sandek.component.type.VanillaFoodNutritions;
 import net.sandek.crafting.CraftingHandler;
-import net.sandek.entity.player.PlayerPropertiesManager;
+import net.sandek.entity.player.PlayerPropertyManager;
 import net.sandek.entity.player.SandekNutritionManager;
 import net.sandek.item.Parryable;
 import net.sandek.item.tool.*;
 import net.sandek.main.init.SandekInteractionRangeManager;
-import net.sandek.screen.CraftingDataDelegate;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -76,15 +74,15 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     @Shadow public abstract ItemStack getEquippedStack(EquipmentSlot slot);
 
     @Shadow public int totalExperience;
-    @Shadow @Final private PlayerInventory inventory;
+    @Shadow @Final
+    PlayerInventory inventory;
+
     @Unique
     private final SandekNutritionManager sandek$nutritionManager = new SandekNutritionManager();
     @Unique
-    private final PropertyDelegate sandek$craftingData = new CraftingDataDelegate();
-    @Unique
     private final CraftingHandler craftingHandler = new CraftingHandler((PlayerEntity) (Object) this);
     @Unique
-    private final PlayerPropertiesManager sandek$propertiesManager = new PlayerPropertiesManager((PlayerEntity) (Object) this);
+    private final PlayerPropertyManager sandek$propertyManager = new PlayerPropertyManager((PlayerEntity) (Object) this);
     @Unique
     private int sandek$lastUsedTicks;
 
@@ -95,6 +93,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     @Inject(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;lastAttackedTicks:I", ordinal = 1))
     private void sandek$tickUsage(CallbackInfo ci) {
         sandek$lastUsedTicks++;
+        sandek$propertyManager.updateProperties(this.experienceLevel);
     }
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/HungerManager;update(Lnet/minecraft/entity/player/PlayerEntity;)V"))
@@ -106,10 +105,13 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     private void sandek$invalidate(PlayerEntity instance, boolean skipSleepTimer, boolean updateSleepingPlayers) {
     }
 
+    @Inject(method = "addExperienceLevels", at = @At("TAIL"))
+    private void sandek$applyLevelUpBonus(int levels, CallbackInfo ci) {
+    }
+
     @Inject(method = "getNextLevelExperience", at = @At(value = "HEAD"), cancellable = true)
     private void sandek$modifyNextLevelExperience(CallbackInfoReturnable<Integer> cir) {
         cir.setReturnValue((this.experienceLevel + 2) * 10);
-        sandek$propertiesManager.updateProperties(this.experienceLevel);
     }
 
     @ModifyReturnValue(method = "getBlockBreakingSpeed", at = @At("TAIL"))
@@ -130,8 +132,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         if (BlockHardness.isPortable(state)) return true;
 
         ItemStack stack = this.inventory.getMainHandStack();
-        return BlockHarvestLevels.canBareMine(state.getBlock())
-                || (this.inventory.getMainHandStack().isSuitableFor(state) && stack.getItem() instanceof ToolItem toolItem && BlockHarvestLevels.canMine(toolItem, state.getBlock()));
+        return stack.isSuitableFor(state) && BlockMiningLevel.canMine(stack, state);
     }
 
     @ModifyVariable(method = "attack", at = @At(value = "STORE", ordinal = 0), name = "f")
@@ -197,13 +198,13 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Inject(method = "readCustomDataFromNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;abilities:Lnet/minecraft/entity/player/PlayerAbilities;"))
     private void sandek$readNbt(NbtCompound nbt, CallbackInfo ci) {
-        sandek$propertiesManager.readNbt(nbt);
+        sandek$propertyManager.readNbt(nbt);
         sandek$nutritionManager.readNbt(nbt);
     }
 
     @Inject(method = "writeCustomDataToNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;abilities:Lnet/minecraft/entity/player/PlayerAbilities;"))
     private void sandek$writeNbt(NbtCompound nbt, CallbackInfo ci) {
-        sandek$propertiesManager.writeNbt(nbt);
+        sandek$propertyManager.writeNbt(nbt);
         sandek$nutritionManager.writeNbt(nbt);
     }
 
@@ -322,5 +323,10 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     @Override
     public CraftingHandler getCraftingHandler() {
         return craftingHandler;
+    }
+
+    @Override
+    public PlayerPropertyManager getPropertyManager() {
+        return sandek$propertyManager;
     }
 }

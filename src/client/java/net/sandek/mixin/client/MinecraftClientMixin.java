@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.Mouse;
+import net.minecraft.client.gui.screen.DownloadingTerrainScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
@@ -57,6 +58,11 @@ public abstract class MinecraftClientMixin {
     @Shadow
     @Nullable
     public ClientPlayerEntity player;
+
+    @Inject(method = "joinWorld", at = @At("TAIL"))
+    private void sandek$initContinuousMining(ClientWorld world, DownloadingTerrainScreen.WorldEntryReason worldEntryReason, CallbackInfo ci) {
+        ContinuousMining.init();
+    }
 
     @Inject(method = "openGameMenu", at = @At(value = "TAIL"))
     private void sandek$resetContinuousMining(boolean pauseOnly, CallbackInfo ci) {

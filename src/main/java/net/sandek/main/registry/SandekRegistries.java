@@ -19,8 +19,6 @@ public class SandekRegistries {
     public static final Map<Identifier, Integer> CRAFTING_RECIPE_LEVEL = Maps.newHashMap();
     public static final Map<Item, Integer> STACK_LIMIT = Maps.newHashMap();
     public static final Map<ToolMaterial, Integer> MATERIAL_DURABILITIY = Maps.newHashMap();
-    public static final Map<ToolMaterial, Integer> MATERIAL_LEVEL = Maps.newHashMap();
-    public static final Map<Block, Integer> REQUIRED_LEVEL = Maps.newHashMap();
     public static final Map<Block, Float> REMAPPED_BLOCK_HARDNESS = Maps.newHashMap();
     public static final Map<Item, Integer> GEM_XP_REWARD = Maps.newHashMap();
     public static final Map<Identifier, Integer> COOKING_RECIPE_LEVEL = Maps.newHashMap();

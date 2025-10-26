@@ -14,7 +14,7 @@ import net.sandek.block.entity.AbstractLeveledFurnaceBlockEntity;
 import net.sandek.crafting.RecipeProperties;
 import net.sandek.item.fuel.HeatLevels;
 import net.sandek.main.Sandek;
-import net.sandek.network.payload.FurnaceLevelPayload;
+import net.sandek.network.payload.s2c.FurnaceLevelPayload;
 import net.sandek.screen.AbstractLeveledFurnaceScreenHandler;
 
 import java.util.List;

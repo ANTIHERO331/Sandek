@@ -21,7 +21,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import net.sandek.block.entity.AbstractLeveledFurnaceBlockEntity;
-import net.sandek.network.payload.FurnaceLevelPayload;
+import net.sandek.network.payload.s2c.FurnaceLevelPayload;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;

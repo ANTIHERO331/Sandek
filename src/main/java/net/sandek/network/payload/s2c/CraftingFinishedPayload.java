@@ -1,4 +1,4 @@
-package net.sandek.network.payload;
+package net.sandek.network.payload.s2c;
 
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.network.codec.PacketCodec;

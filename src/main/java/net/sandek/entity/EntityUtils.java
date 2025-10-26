@@ -14,15 +14,14 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.RaycastContext;
-import net.sandek.block.BlockHarvestLevels;
+import net.sandek.block.BlockMiningLevel;
 import net.sandek.block.BlockHardness;
 import net.sandek.main.init.SandekInteractionRangeManager;
 
 public class EntityUtils {
     public static boolean canMobHarvest(HostileEntity hostileEntity, BlockState state) {
         ItemStack stack = hostileEntity.getMainHandStack();
-        if (!stack.isDamageable()) return BlockHarvestLevels.canBareMine(state.getBlock());
-        else return stack.isSuitableFor(state);
+        return stack.isSuitableFor(state) && BlockMiningLevel.canMine(stack, state);
     }
 
     public static boolean canLivingSee(LivingEntity seeker, Vec3d target) {

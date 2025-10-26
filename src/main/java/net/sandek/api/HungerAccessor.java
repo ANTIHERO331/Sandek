@@ -8,4 +8,6 @@ public interface HungerAccessor {
     int getHealTickTimer();
 
     void setHealTickTimer(int value);
+
+    void setMaxExhaustion(float value);
 }

@@ -18,7 +18,7 @@ public abstract class InGameHudMixin {
 
     @ModifyConstant(method = "renderFood", constant = @Constant(intValue = 10))
     private int sandek$getMaxHunger(int constant, @Local(argsOnly = true) PlayerEntity player) {
-        if (sandek$cachedExpLevel != player.experienceLevel) {
+        if (sandek$cachedExpLevel == -1 || sandek$cachedExpLevel != player.experienceLevel) {
             sandek$cachedExpLevel = player.experienceLevel;
             sandek$cachedHungerCount = Math.min(10, 6 - player.getWorld().getLevelProperties().getDifficulty().getId() + Math.max(0, MathHelper.floor(player.experienceLevel / 5f)));
         }

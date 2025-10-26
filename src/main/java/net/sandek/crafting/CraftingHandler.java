@@ -21,7 +21,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.sandek.mixin.screen.CraftingResultInventoryAccessor;
-import net.sandek.network.payload.*;
+import net.sandek.network.payload.s2c.*;
 import net.sandek.screen.TickedCraftingScreenHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

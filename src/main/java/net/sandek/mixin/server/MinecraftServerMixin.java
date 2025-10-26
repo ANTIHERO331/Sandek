@@ -5,7 +5,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.profiler.Profiler;
 import net.minecraft.world.World;
-import net.sandek.block.BlockHarvestLevels;
+import net.sandek.block.BlockMiningLevel;
 import net.sandek.block.BlockHardness;
 import net.sandek.block.entity.CampfireTickingHandler;
 import net.sandek.crafting.ItemDifficulty;
@@ -14,7 +14,7 @@ import net.sandek.item.fuel.HeatLevels;
 import net.sandek.item.fuel.SandekFuels;
 import net.sandek.item.property.GemXpRewards;
 import net.sandek.main.Sandek;
-import net.sandek.main.init.StackLimits;
+import net.sandek.main.init.StackLimit;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -35,8 +35,8 @@ public abstract class MinecraftServerMixin {
 
         ServerWorld world = getWorld(World.OVERWORLD);
         BlockHardness.load(() -> {});
-        StackLimits.load();
-        BlockHarvestLevels.load();
+        StackLimit.load();
+        BlockMiningLevel.load();
         RecipeProperties.load();
         ItemDifficulty.load(world);
         GemXpRewards.load();
@@ -52,8 +52,8 @@ public abstract class MinecraftServerMixin {
         Sandek.LOGGER.info("Unloading sandek world modification");
 
         BlockHardness.unload();
-        StackLimits.unload();
-        BlockHarvestLevels.unload();
+        StackLimit.unload();
+        BlockMiningLevel.unload();
         RecipeProperties.unload();
         ItemDifficulty.unload();
         GemXpRewards.unload();

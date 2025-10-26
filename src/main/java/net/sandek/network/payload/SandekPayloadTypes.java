@@ -1,6 +1,7 @@
 package net.sandek.network.payload;
 
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.sandek.network.payload.s2c.*;
 
 public class SandekPayloadTypes {
     public static void init() {}

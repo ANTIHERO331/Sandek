@@ -45,7 +45,6 @@
     "item.ShovelItemMixin",
     "item.SwordItemMixin",
     "item.ToolItemMixin",
-    "item.ToolMaterialsMixin",
     "registry.RegistriesMixin",
     "screen.CraftingResultInventoryAccessor",
     "screen.CraftingScreenHandlerMixin",

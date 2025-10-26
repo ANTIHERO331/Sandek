@@ -50,8 +50,6 @@ public abstract class HungerManagerMixin implements HungerAccessor {
         addExhaustion(0.00008f);
         if (player.age != 0 && player.age % 8000 == 0) setFoodLevel(getFoodLevel() - 1);
 
-//        sandek$maxHunger = Math.min(20, 6 + 2 * Math.max(0, MathHelper.floor(player.experienceLevel / 5f)));
-
         if (foodLevel > sandek$maxHunger) foodLevel = sandek$maxHunger;
         if (saturationLevel > sandek$maxHunger) saturationLevel = sandek$maxHunger;
 
@@ -76,8 +74,7 @@ public abstract class HungerManagerMixin implements HungerAccessor {
 
     @ModifyConstant(method = "update", constant = @Constant(floatValue = 4.0F))
     private float sandek$getUpdateLimit(float constant, @Local(argsOnly = true) PlayerEntity playerEntity) {
-        int level = playerEntity.experienceLevel;
-        return sandek$maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * Math.max(0, MathHelper.floor(level / 5f)));
+        return sandek$maxExhaustion;
     }
 
     @ModifyReturnValue(method = "isNotFull", at = @At(value = "TAIL"))
@@ -108,5 +105,10 @@ public abstract class HungerManagerMixin implements HungerAccessor {
     @Override
     public void setHealTickTimer(int value) {
         sandek$healTickTimer = value;
+    }
+
+    @Override
+    public void setMaxExhaustion(float value) {
+        this.sandek$maxExhaustion = value;
     }
 }
