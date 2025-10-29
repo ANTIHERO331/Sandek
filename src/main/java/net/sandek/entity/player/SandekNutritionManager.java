@@ -30,8 +30,9 @@ public class SandekNutritionManager {
 
     public void update(PlayerEntity player) {
         water -= 0.002f;
-        glycemia -= 0.02f;
+        glycemia -= 0.008f;
         if (water < 0) water = 0;
+        if (glycemia < 0) glycemia = 0;
 
         if (exhaustion > 4.0f) {
             exhaustion -= 4.0f;
@@ -39,6 +40,8 @@ public class SandekNutritionManager {
             vitamin = Math.max(vitamin - 1, 0);
             cellulose = Math.max(cellulose - 1, 0);
             protein = Math.max(protein - 1, 0);
+
+            glycemia = Math.max(glycemia - 0.1f, 0);
         }
 
         if (!player.getWorld().isClient) tryApplyNutritionEffects(player);

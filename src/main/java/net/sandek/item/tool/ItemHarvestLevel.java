@@ -7,6 +7,7 @@ import net.minecraft.item.ToolItem;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.sandek.component.SandekComponentTypes;
 import net.sandek.main.Sandek;
 
@@ -25,7 +26,7 @@ public class ItemHarvestLevel {
     public static void appendTooltip(ItemStack stack, List<Text> tooltip) {
         Integer harvestLevel = stack.get(SandekComponentTypes.HARVEST_LEVEL);
         if (harvestLevel != null && harvestLevel > 0) {
-            tooltip.add(Text.translatable("item.sandek.tooltip.harvest_level." + harvestLevel));
+            tooltip.add(Text.translatable("item.sandek.tooltip.harvest_level." + harvestLevel).formatted(Formatting.DARK_GREEN));
         }
     }
 

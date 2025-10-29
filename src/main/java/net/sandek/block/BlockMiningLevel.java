@@ -23,7 +23,7 @@ public class BlockMiningLevel {
     public static boolean canMine(ItemStack stack, BlockState state) {
         int i = query(state.getBlock());
         int j = 0;
-        if (state.isIn(((EffectiveBlocksAccessor) stack.getItem()).sandek$getEffectiveBlocks())) {
+        if (stack.isSuitableFor(state)) {
             j = ItemHarvestLevel.query(stack);
         }
 

@@ -41,8 +41,6 @@ public class Sandek implements ModInitializer {
             DebuggingContext.init();
         }
 
-        ItemHarvestLevel.init();
-        ItemMaxDamage.init();
         SandekReplaceableBlocks.init();
         SandekFoodComponents.init();
         SandekNutritionComponents.init();
@@ -65,6 +63,8 @@ public class Sandek implements ModInitializer {
         SandekMemoryModuleTypes.init();
         BiomeFeatureManager.init();
 
+        ItemHarvestLevel.init();
+        ItemMaxDamage.init();
         SandekEventHandler.init();
         SandekPayloadTypes.init();
     }
