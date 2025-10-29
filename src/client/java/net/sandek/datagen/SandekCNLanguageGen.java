@@ -173,9 +173,19 @@ class SandekCNLanguageGen extends FabricLanguageProvider {
         translationBuilder.add(SandekItems.MITHRIL_SHEARS, "秘银剪");
         translationBuilder.add(SandekItems.NETHERITE_SHEARS, "下界合金剪");
         translationBuilder.add("difficulty.enabled.desc.1", "当前游戏内的难度设置已启用");
-        translationBuilder.add("difficulty.enabled.desc.2", "允许命令已开启，你可以更改难度。但是为保证连贯的游戏体验，模组不建议更改它。");
+        translationBuilder.add("difficulty.enabled.desc.2", "允许命令已开启，你可以更改难度。但为保证连贯的游戏体验，模组不建议更改它。");
         translationBuilder.add("difficulty.disabled.desc.1", "当前游戏内的难度设置已禁用");
-        translationBuilder.add("difficulty.disabled.desc.2", "你未开启允许命令。为了更改难度，你可能需要外部软件更改存档数据，但是不建议这样做。");
+        translationBuilder.add("difficulty.disabled.desc.2", "你未开启允许命令。为了更改难度，你可能需要外部软件更改存档数据，但为保证连贯的游戏体验，模组不建议这样做。");
+        translationBuilder.add("tooltip.sandek.nutrition_overview", "食物营养");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.head", "营养状况");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.water", "水分：%s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.vitamin", "维生素：%s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.cellulose", "纤维素：%s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.protein", "蛋白质：%s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.glycemia", "血糖：%s / %s");
+        for (int i = 1; i < 20; i++) {
+            translationBuilder.add("item.sandek.tooltip.harvest_level." + i, "挖掘等级 " + getRomanNumber(i));
+        }
     }
 
     public String mergeArmorItemTranslation(ArmorItem armorItem) {

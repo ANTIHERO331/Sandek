@@ -175,6 +175,16 @@ class SandekENLanguageGen extends FabricLanguageProvider {
         translationBuilder.add("difficulty.enabled.desc.2", "Command is allowed, you can change difficulty. But to ensure fluent game experience, changing it is still not encouraged.");
         translationBuilder.add("difficulty.disabled.desc.1", "Difficulty setting is Disabled");
         translationBuilder.add("difficulty.disabled.desc.2", "You didn't allow command. To change difficulty, you may need a external program, but it is not encouraged.");
+        translationBuilder.add("tooltip.sandek.nutrition_overview", "Food Nutrition");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.head", "Nutrition Stats");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.water", "Water: %s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.vitamin", "Vitamin: %s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.cellulose", "Cellulose: %s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.protein", "Protein: %s / %s");
+        translationBuilder.add("gui.sandek.tooltip.nutrition.glycemia", "Glycemia: %s / %s");
+        for (int i = 1; i < 20; i++) {
+            translationBuilder.add("item.sandek.tooltip.harvest_level." + i, "Harvest Level " + getRomanNumber(i));
+        }
     }
 
     public String mergeArmorItemTranslation(ArmorItem armorItem) {

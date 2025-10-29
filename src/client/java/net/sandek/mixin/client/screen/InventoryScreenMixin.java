@@ -7,14 +7,18 @@ import net.minecraft.client.gui.screen.ingame.AbstractInventoryScreen;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.client.gui.screen.recipebook.RecipeBookProvider;
 import net.minecraft.client.gui.widget.TexturedButtonWidget;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.screen.PlayerScreenHandler;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.MathHelper;
+import net.sandek.api.PlayerDataAccessor;
 import net.sandek.client.screen.PlayerStatsOverlay;
 import net.sandek.client.screen.TickedCraftingScreen;
+import net.sandek.entity.player.SandekNutritionManager;
+import net.sandek.network.payload.c2s.NutritionTooltipNotifierPayload;
 import net.sandek.network.payload.s2c.*;
 import net.sandek.screen.TickedCraftingScreenHandler;
 import org.lwjgl.glfw.GLFW;
@@ -46,9 +50,19 @@ public abstract class InventoryScreenMixin extends AbstractInventoryScreen<Playe
     private int currentRecipeLevel;
     @Unique
     private boolean paused = false;
+    @Unique
+    PlayerEntity sandek$player;
+    @Unique
+    SandekNutritionManager nutritionManager;
 
     public InventoryScreenMixin(PlayerScreenHandler screenHandler, PlayerInventory playerInventory, Text text) {
         super(screenHandler, playerInventory, text);
+    }
+
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void sandek$initOther(PlayerEntity player, CallbackInfo ci) {
+        this.sandek$player = player;
+        this.nutritionManager = ((PlayerDataAccessor) player).getNutritionManager();
     }
 
     @ModifyArg(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/ingame/InventoryScreen;addDrawableChild(Lnet/minecraft/client/gui/Element;)Lnet/minecraft/client/gui/Element;"))
@@ -123,6 +137,20 @@ public abstract class InventoryScreenMixin extends AbstractInventoryScreen<Playe
                     Text.translatable("crafting.sandek.total_ticks", totalCraftingTicks)
             );
             context.drawTooltip(this.textRenderer, hasShiftDown() ? tooltipDetailed : tooltipNormal, mouseX, mouseY);
+        }
+
+        if (isPointWithinBounds(this.x + 26, this.y + 8, 49, 70, this.x + mouseX, this.y + mouseY)) {
+            ClientPlayNetworking.send(new NutritionTooltipNotifierPayload(true));
+
+            List<Text> tooltip = List.of(
+                    Text.translatable("gui.sandek.tooltip.nutrition.head").withColor(0x4CE475),
+                    Text.translatable("gui.sandek.tooltip.nutrition.water", Text.literal(String.format("%.1f", nutritionManager.getWater())).withColor(0xE1944B), Text.literal(String.format("%.1f", SandekNutritionManager.MAX_WATER)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.vitamin", Text.literal(String.valueOf(nutritionManager.getVitamin())).withColor(0xE1944B), Text.literal(String.valueOf(SandekNutritionManager.MAX_VITAMIN)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.cellulose", Text.literal(String.valueOf(nutritionManager.getCellulose())).withColor(0xE1944B), Text.literal(String.valueOf(SandekNutritionManager.MAX_CELLULOSE)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.protein", Text.literal(String.valueOf(nutritionManager.getProtein())).withColor(0xE1944B), Text.literal(String.valueOf(SandekNutritionManager.MAX_PROTEIN)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.glycemia", Text.literal(String.format("%.1f", nutritionManager.getGlycemia())).withColor(0xE1944B), Text.literal(String.format("%.1f", SandekNutritionManager.MAX_GLYCEMIA)).withColor(0x7C6D5F))
+            );
+            context.drawTooltip(this.textRenderer, tooltip, mouseX, mouseY);
         }
     }
 

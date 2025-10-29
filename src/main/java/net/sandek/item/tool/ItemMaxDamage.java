@@ -19,10 +19,8 @@ public final class ItemMaxDamage {
 
     private static void register(ToolMaterial toolMaterial, int baseMaxDamage) {
         Registries.ITEM.forEach(item -> {
-            if (Registries.ITEM.getId(item).getNamespace().equals("minecraft")) {
-                if (item instanceof ToolItem toolItem && toolItem.getMaterial() == toolMaterial)
-                    register(item, baseMaxDamage * getMultiplier(toolItem));
-            }
+            if (item instanceof ToolItem toolItem && toolItem.getMaterial() == toolMaterial)
+                register(item, baseMaxDamage * getMultiplier(toolItem));
         });
     }
 

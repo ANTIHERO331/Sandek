@@ -7,16 +7,13 @@ import net.minecraft.client.Mouse;
 import net.minecraft.client.gui.screen.DownloadingTerrainScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.particle.ParticleManager;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import net.sandek.api.CurrentBreakingPosGetter;
 import net.sandek.client.assistance.ContinuousMining;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -111,9 +108,11 @@ public abstract class MinecraftClientMixin {
         if (continuousMining && this.crosshairTarget != null && this.crosshairTarget.getType() == HitResult.Type.BLOCK) {
             BlockHitResult blockHitResult = (BlockHitResult) this.crosshairTarget;
             BlockPos blockPos = blockHitResult.getBlockPos();
+            BlockState state = world.getBlockState(blockPos);
+            if (!player.canHarvest(state)) return value;
 
             return this.currentScreen == null && this.mouse.isCursorLocked()
-                    && ContinuousMining.isTargetBlockMatching(world, continuousMiningMatchingBlock, world.getBlockState(blockPos));
+                    && ContinuousMining.isTargetBlockMatching(world, continuousMiningMatchingBlock, state);
         }
 
         return value;

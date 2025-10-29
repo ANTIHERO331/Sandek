@@ -9,7 +9,8 @@ import net.minecraft.util.Identifier;
 import net.sandek.main.Sandek;
 
 public class SandekStatusEffects {
-    public static final RegistryEntry<StatusEffect> DIABETES = register("insulin_resistance", new DiabetesStatusEffect(StatusEffectCategory.HARMFUL, 0xFFDE59));
+    public static final RegistryEntry<StatusEffect> DIABETES = register("diabete", new DiabetesStatusEffect(StatusEffectCategory.HARMFUL, 0xFFDE59));
+    public static final RegistryEntry<StatusEffect> DEHYDRATION = register("dehydration", new DehydrationStatusEffect(StatusEffectCategory.HARMFUL, 0x123350));
 
     public static void init() {}
 

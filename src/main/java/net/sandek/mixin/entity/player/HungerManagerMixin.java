@@ -5,8 +5,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.player.HungerManager;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.GameRules;
 import net.sandek.api.HungerAccessor;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,7 +27,7 @@ public abstract class HungerManagerMixin implements HungerAccessor {
     @Shadow public abstract int getFoodLevel();
 
     @Unique
-    private int sandek$maxHunger = 6;
+    private int sandek$maxFoodValue = 6;
     @Unique
     private int sandek$healTickTimer = 0;
     @Unique
@@ -42,7 +40,7 @@ public abstract class HungerManagerMixin implements HungerAccessor {
 
     @Redirect(method = "addInternal", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/HungerManager;foodLevel:I", ordinal = 2))
     private int sandek$getMaxSaturationLevel(HungerManager instance) {
-        return sandek$maxHunger;
+        return sandek$maxFoodValue;
     }
 
     @Inject(method = "update", at = @At(value = "HEAD"))
@@ -50,8 +48,8 @@ public abstract class HungerManagerMixin implements HungerAccessor {
         addExhaustion(0.00008f);
         if (player.age != 0 && player.age % 8000 == 0) setFoodLevel(getFoodLevel() - 1);
 
-        if (foodLevel > sandek$maxHunger) foodLevel = sandek$maxHunger;
-        if (saturationLevel > sandek$maxHunger) saturationLevel = sandek$maxHunger;
+        if (foodLevel > sandek$maxFoodValue) foodLevel = sandek$maxFoodValue;
+        if (saturationLevel > sandek$maxFoodValue) saturationLevel = sandek$maxFoodValue;
 
         boolean naturalRegeneration = player.getWorld().getGameRules().getBoolean(GameRules.NATURAL_REGENERATION);
         sandek$healTickTimer++;
@@ -79,7 +77,7 @@ public abstract class HungerManagerMixin implements HungerAccessor {
 
     @ModifyReturnValue(method = "isNotFull", at = @At(value = "TAIL"))
     private boolean sandek$isNotFull(boolean original) {
-        return this.foodLevel < sandek$maxHunger || this.saturationLevel < sandek$maxExhaustion;
+        return this.foodLevel < sandek$maxFoodValue || this.saturationLevel < sandek$maxExhaustion;
     }
 
     @ModifyConstant(method = "addExhaustion", constant = @Constant(floatValue = 40.0f))
@@ -88,13 +86,13 @@ public abstract class HungerManagerMixin implements HungerAccessor {
     }
 
     @Override
-    public int getMaxHunger() {
-        return sandek$maxHunger;
+    public int getMaxFoodValue() {
+        return sandek$maxFoodValue;
     }
 
     @Override
-    public void setMaxHunger(int maxHunger) {
-        this.sandek$maxHunger = maxHunger;
+    public void setMaxFoodValue(int value) {
+        this.sandek$maxFoodValue = value;
     }
 
     @Override

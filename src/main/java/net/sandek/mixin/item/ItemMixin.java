@@ -5,6 +5,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.component.type.ToolComponent;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -34,14 +35,23 @@ public abstract class ItemMixin {
 
     @Inject(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;canConsume(Z)Z"), cancellable = true)
     private void sandek$checkUsage(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<TypedActionResult<ItemStack>> cir, @Local FoodComponent foodComponent) {
-        if (foodComponent != null && ((TickedUsage) user).sandek$getLastUsedTicks() <= world.getGameRules().getInt(SandekGameRules.CONSUMING_COOLDOWN))
+        if (user.hasStatusEffect(StatusEffects.NAUSEA)) {
             cir.setReturnValue(TypedActionResult.pass(user.getStackInHand(hand)));
+            return;
+        }
+
+        if (foodComponent != null && ((TickedUsage) user).sandek$getLastUsedTicks() <= world.getGameRules().getInt(SandekGameRules.CONSUMING_COOLDOWN)) {
+            cir.setReturnValue(TypedActionResult.pass(user.getStackInHand(hand)));
+            return;
+        }
     }
 
-    @Inject(method = "getMaxUseTime", at = @At("TAIL"), cancellable = true)
-    private void sandek$checkStatusEffect(ItemStack stack, LivingEntity user, CallbackInfoReturnable<Integer> cir) {
+    @Redirect(method = "getMaxUseTime", at = @At(value = "INVOKE", target = "Lnet/minecraft/component/type/FoodComponent;getEatTicks()I"))
+    private int sandek$checkStatusEffect(FoodComponent instance, @Local(argsOnly = true) LivingEntity user) {
+        int i = instance.getEatTicks();
         if (user.hasStatusEffect(SandekStatusEffects.DIABETES)) {
-            cir.setReturnValue(cir.getReturnValueI() * (user.getStatusEffect(SandekStatusEffects.DIABETES).getAmplifier()));
+            i *= (user.getStatusEffect(SandekStatusEffects.DIABETES).getAmplifier());
         }
+        return i;
     }
 }

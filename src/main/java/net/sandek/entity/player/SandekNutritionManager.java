@@ -30,6 +30,7 @@ public class SandekNutritionManager {
 
     public void update(PlayerEntity player) {
         water -= 0.002f;
+        glycemia -= 0.02f;
         if (water < 0) water = 0;
 
         if (exhaustion > 4.0f) {
@@ -38,11 +39,9 @@ public class SandekNutritionManager {
             vitamin = Math.max(vitamin - 1, 0);
             cellulose = Math.max(cellulose - 1, 0);
             protein = Math.max(protein - 1, 0);
-
-            glycemia = Math.max(glycemia - 0.1f, 0);
         }
 
-        tryApplyNutritionEffects(player);
+        if (!player.getWorld().isClient) tryApplyNutritionEffects(player);
     }
 
     public void tryApplyNutritionEffects(PlayerEntity player) {
@@ -56,15 +55,15 @@ public class SandekNutritionManager {
         }
 
         if (glycemia >= 240) {
-            StatusEffectInstance diabetesEffect = new StatusEffectInstance(SandekStatusEffects.DIABETES, 400, 0);
+            StatusEffectInstance diabetesEffect = new StatusEffectInstance(SandekStatusEffects.DIABETES, 400, 0, false, false, true);
             if (!player.getStatusEffects().contains(diabetesEffect)) {
                 player.addStatusEffect(diabetesEffect);
             }
         }
 
-        if (cellulose >= 80 && (player.getHungerManager().getSaturationLevel() > 0 || player.getHungerManager().getFoodLevel() > 0)) {
+        if (cellulose >= 100 && (player.getHungerManager().getSaturationLevel() > 0 || player.getHungerManager().getFoodLevel() > 0)) {
             StatusEffectInstance regenerationEffect =
-                    new StatusEffectInstance(StatusEffects.REGENERATION, 400, (cellulose - 80) / 16, false, false, true);
+                    new StatusEffectInstance(StatusEffects.REGENERATION, 400, MathHelper.floor((cellulose - 60) / 25f), false, false, true);
             if (!player.getStatusEffects().contains(regenerationEffect)) player.addStatusEffect(regenerationEffect);
         }
 

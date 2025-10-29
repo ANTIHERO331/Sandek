@@ -1,7 +1,7 @@
 package net.sandek.block;
 
-import it.unimi.dsi.fastutil.objects.Object2ByteMap;
-import it.unimi.dsi.fastutil.objects.Object2ByteOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemStack;
@@ -9,6 +9,7 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.TagKey;
+import net.sandek.api.EffectiveBlocksAccessor;
 import net.sandek.item.tool.ItemHarvestLevel;
 
 import static net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags.*;
@@ -17,18 +18,25 @@ import static net.minecraft.registry.tag.BlockTags.*;
 import static net.sandek.block.SandekBlocks.*;
 
 public class BlockMiningLevel {
-    private static final Object2ByteMap<Block> REQUIRED_LEVEL = new Object2ByteOpenHashMap<>();
+    private static final Object2IntMap<Block> REQUIRED_LEVEL = new Object2IntOpenHashMap<>();
 
     public static boolean canMine(ItemStack stack, BlockState state) {
-        return query(state.getBlock()) <= ItemHarvestLevel.query(stack);
+        int i = query(state.getBlock());
+        int j = 0;
+        if (state.isIn(((EffectiveBlocksAccessor) stack.getItem()).sandek$getEffectiveBlocks())) {
+            j = ItemHarvestLevel.query(stack);
+        }
+
+        if (stack.isEmpty()) return i <= 0;
+        else return i <= j;
     }
 
     public static int query(Block block) {
-        return REQUIRED_LEVEL.getOrDefault(block, (byte) 0);
+        return REQUIRED_LEVEL.getOrDefault(block, 0);
     }
 
     private static void put(Block block, int level) {
-        REQUIRED_LEVEL.put(block, (byte) level);
+        REQUIRED_LEVEL.put(block, level);
     }
 
     private static void put(TagKey<Block> blocks, int level) {

@@ -92,21 +92,17 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Inject(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;lastAttackedTicks:I", ordinal = 1))
     private void sandek$tickUsage(CallbackInfo ci) {
-        sandek$lastUsedTicks++;
-        sandek$propertyManager.updateProperties(this.experienceLevel);
+        if (sandek$lastUsedTicks < 512) sandek$lastUsedTicks++; // prevent potential memory leak
     }
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/HungerManager;update(Lnet/minecraft/entity/player/PlayerEntity;)V"))
     private void sandek$tickNutritionManager(CallbackInfo ci) {
+        sandek$propertyManager.updateProperties(this.experienceLevel);
         sandek$nutritionManager.update((PlayerEntity) (Object) this);
     }
 
     @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;wakeUp(ZZ)V"))
     private void sandek$invalidate(PlayerEntity instance, boolean skipSleepTimer, boolean updateSleepingPlayers) {
-    }
-
-    @Inject(method = "addExperienceLevels", at = @At("TAIL"))
-    private void sandek$applyLevelUpBonus(int levels, CallbackInfo ci) {
     }
 
     @Inject(method = "getNextLevelExperience", at = @At(value = "HEAD"), cancellable = true)
@@ -116,7 +112,6 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @ModifyReturnValue(method = "getBlockBreakingSpeed", at = @At("TAIL"))
     private float sandek$applyMiningBonus(float original) {
-//        original /= sandek$propertiesManager.getBreakingSpeedDivisor();
         original /= switch (getWorld().getDifficulty()) {
             case PEACEFUL -> 1;
             case EASY -> 5;
@@ -131,8 +126,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     private boolean sandek$canHarvest(boolean original, @Local(argsOnly = true) BlockState state) {
         if (BlockHardness.isPortable(state)) return true;
 
-        ItemStack stack = this.inventory.getMainHandStack();
-        return stack.isSuitableFor(state) && BlockMiningLevel.canMine(stack, state);
+        return BlockMiningLevel.canMine(this.inventory.getMainHandStack(), state);
     }
 
     @ModifyVariable(method = "attack", at = @At(value = "STORE", ordinal = 0), name = "f")
@@ -196,13 +190,17 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         return amount;
     }
 
-    @Inject(method = "readCustomDataFromNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;abilities:Lnet/minecraft/entity/player/PlayerAbilities;"))
-    private void sandek$readNbt(NbtCompound nbt, CallbackInfo ci) {
+    @Inject(method = "readCustomDataFromNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;hungerManager:Lnet/minecraft/entity/player/HungerManager;", ordinal = 0))
+    private void sandek$readNbtEarlier(NbtCompound nbt, CallbackInfo ci) {
         sandek$propertyManager.readNbt(nbt);
+    }
+
+    @Inject(method = "readCustomDataFromNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;abilities:Lnet/minecraft/entity/player/PlayerAbilities;", ordinal = 0))
+    private void sandek$readNbtLater(NbtCompound nbt, CallbackInfo ci) {
         sandek$nutritionManager.readNbt(nbt);
     }
 
-    @Inject(method = "writeCustomDataToNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;abilities:Lnet/minecraft/entity/player/PlayerAbilities;"))
+    @Inject(method = "writeCustomDataToNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;hungerManager:Lnet/minecraft/entity/player/HungerManager;"))
     private void sandek$writeNbt(NbtCompound nbt, CallbackInfo ci) {
         sandek$propertyManager.writeNbt(nbt);
         sandek$nutritionManager.writeNbt(nbt);
@@ -234,7 +232,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Redirect(method = "canConsume", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/HungerManager;isNotFull()Z"))
     private boolean sandek$canConsume(HungerManager instance) {
-        return instance.getFoodLevel() < ((HungerAccessor) instance).getMaxHunger();
+        return instance.getFoodLevel() < ((HungerAccessor) instance).getMaxFoodValue();
     }
 
     @Inject(method = "eatFood", at = @At("HEAD"))

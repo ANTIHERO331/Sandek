@@ -1,13 +1,15 @@
 package net.sandek.api;
 
 public interface HungerAccessor {
-    int getMaxHunger();
+    int getMaxFoodValue();
 
-    void setMaxHunger(int maxHunger);
+    void setMaxFoodValue(int maxHunger);
 
     int getHealTickTimer();
 
     void setHealTickTimer(int value);
+
+    float getMaxExhaustion();
 
     void setMaxExhaustion(float value);
 }

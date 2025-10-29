@@ -19,12 +19,14 @@ public class ItemHarvestLevel {
     private static boolean freeze = false;
 
     public static int query(ItemStack stack) {
-        if (!stack.contains(SandekComponentTypes.HARVEST_LEVEL)) return 0;
-        else return stack.get(SandekComponentTypes.HARVEST_LEVEL);
+        return stack.getOrDefault(SandekComponentTypes.HARVEST_LEVEL, 0);
     }
 
     public static void appendTooltip(ItemStack stack, List<Text> tooltip) {
-
+        Integer harvestLevel = stack.get(SandekComponentTypes.HARVEST_LEVEL);
+        if (harvestLevel != null && harvestLevel > 0) {
+            tooltip.add(Text.translatable("item.sandek.tooltip.harvest_level." + harvestLevel));
+        }
     }
 
     public static void init() {
@@ -45,7 +47,7 @@ public class ItemHarvestLevel {
 
     private static void register(Item item, int harvestLevel) {
         DefaultItemComponentEvents.MODIFY.register(
-                context -> context.modify(item, builder -> builder.add(SandekComponentTypes.HARVEST_LEVEL, (byte) harvestLevel))
+                context -> context.modify(item, builder -> builder.add(SandekComponentTypes.HARVEST_LEVEL, harvestLevel))
         );
     }
 

@@ -20,8 +20,7 @@ import net.sandek.main.init.SandekInteractionRangeManager;
 
 public class EntityUtils {
     public static boolean canMobHarvest(HostileEntity hostileEntity, BlockState state) {
-        ItemStack stack = hostileEntity.getMainHandStack();
-        return stack.isSuitableFor(state) && BlockMiningLevel.canMine(stack, state);
+        return BlockMiningLevel.canMine(hostileEntity.getMainHandStack(), state);
     }
 
     public static boolean canLivingSee(LivingEntity seeker, Vec3d target) {

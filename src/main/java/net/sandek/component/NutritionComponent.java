@@ -2,14 +2,15 @@ package net.sandek.component;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
 import net.minecraft.util.dynamic.Codecs;
+import org.apache.commons.compress.utils.Lists;
 
-import java.util.Collections;
 import java.util.List;
 
 public record NutritionComponent(float water, int vitamin, int cellulose, int protein, int sugar) {
@@ -39,43 +40,39 @@ public record NutritionComponent(float water, int vitamin, int cellulose, int pr
         return new Builder();
     }
 
-    public void appendTooltip(List<Text> tooltip, boolean graphical) {
-        int waterCount = (int) (water / 0.1f);
-        int vitaminCount = (int) (vitamin / 0.1f);
-        int celluloseCount = (int) (cellulose / 0.1f);
-        int proteinCount = (int) (protein / 0.1f);
-        int glycemiaCount = (int) (sugar / 0.1f);
-
-        if (water > 0)
-            tooltip.add(graphical ? Text.literal(String.join("", Collections.nCopies(waterCount <= 10 ? waterCount : 4, "\u00a0"))) : getWaterTooltip(this));
-        if (vitamin > 0)
-            tooltip.add(graphical ? Text.literal(String.join("", Collections.nCopies(vitaminCount <= 10 ? vitaminCount : 4, "\u00a0"))) : getVitaminTooltip(this));
-        if (cellulose > 0)
-            tooltip.add(graphical ? Text.literal(String.join("", Collections.nCopies(celluloseCount <= 10 ? celluloseCount : 4, "\u00a0"))) : getCelluloseTooltip(this));
-        if (protein > 0)
-            tooltip.add(graphical ? Text.literal(String.join("", Collections.nCopies(proteinCount <= 10 ? proteinCount : 4, "\u00a0"))) : getProteinTooltip(this));
-        if (sugar > 0)
-            tooltip.add(graphical ? Text.literal(String.join("", Collections.nCopies(glycemiaCount <= 10 ? glycemiaCount : 4, "\u00a0"))) : getSugarTooltip(this));
+    public static void appendTooltip(ItemStack stack, List<Text> tooltip) {
+        NutritionComponent component = stack.get(SandekComponentTypes.NUTRITION);
+        if (component != null && (component.water != 0 || component.vitamin != 0 || component.cellulose != 0 || component.protein != 0 || component.sugar != 0)) {
+            List<Text> overview = Lists.newArrayList();
+            overview.add(Text.translatable("tooltip.sandek.nutrition_overview").styled(style -> style.withColor(0x4CE475)));
+            if (component.water != 0) overview.add(getWaterTooltip(component));
+            if (component.vitamin != 0) overview.add(getVitaminTooltip(component));
+            if (component.cellulose != 0) overview.add(getCelluloseTooltip(component));
+            if (component.protein != 0) overview.add(getProteinTooltip(component));
+            if (component.sugar != 0) overview.add(getSugarTooltip(component));
+            tooltip.add(ScreenTexts.space());
+            tooltip.addAll(overview);
+        }
     }
 
     public static Text getWaterTooltip(NutritionComponent foodNutritions) {
-        return Text.translatable("sandek.nutrition.water", foodNutritions.water).formatted(Formatting.GOLD);
+        return ScreenTexts.space().append(Text.translatable("sandek.nutrition.water", foodNutritions.water).withColor(0x7C6D5F));
     }
 
     public static Text getVitaminTooltip(NutritionComponent foodNutritions) {
-        return Text.translatable("sandek.nutrition.water", foodNutritions.vitamin).formatted(Formatting.GOLD);
+        return ScreenTexts.space().append(Text.translatable("sandek.nutrition.vitamin", foodNutritions.vitamin).withColor(0x7C6D5F));
     }
 
     public static Text getCelluloseTooltip(NutritionComponent foodNutritions) {
-        return Text.translatable("sandek.nutrition.water", foodNutritions.cellulose).formatted(Formatting.GOLD);
+        return ScreenTexts.space().append(Text.translatable("sandek.nutrition.cellulose", foodNutritions.cellulose).withColor(0x7C6D5F));
     }
 
     public static Text getProteinTooltip(NutritionComponent foodNutrition) {
-        return Text.translatable("sandek.nutrition.water", foodNutrition.protein).formatted(Formatting.GOLD);
+        return ScreenTexts.space().append(Text.translatable("sandek.nutrition.protein", foodNutrition.protein).withColor(0x7C6D5F));
     }
 
     public static Text getSugarTooltip(NutritionComponent foodNutrition) {
-        return Text.translatable("sandek.nutrition.water", foodNutrition.sugar).formatted(Formatting.GOLD);
+        return ScreenTexts.space().append(Text.translatable("sandek.nutrition.sugar", foodNutrition.sugar).withColor(0x7C6D5F));
     }
 
     public static class Builder {
