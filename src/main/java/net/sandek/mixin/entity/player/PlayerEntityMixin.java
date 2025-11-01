@@ -221,25 +221,30 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         double d = getAttributes().hasModifierForAttribute(EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE, SandekInteractionRangeManager.BLOCK_INTERACTION_RANGE_MODIFIER_ID) ?
                 getAttributes().getModifierValue(EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE, SandekInteractionRangeManager.BLOCK_INTERACTION_RANGE_MODIFIER_ID)
                 : 0;
-        if (isCreative() || isSpectator()) d = 4;
-        if (getAttributeBaseValue(EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE) == 4.5) {
-            return 2.8 + d;
-        } else {
-            return original;
-        }
+        return sandek$propertyManager.getBaseEntityReach() + d;
+//        d += Math.min(experienceLevel, 100) * 0.02f;
+//        if (isCreative() || isSpectator()) d = 4;
+//        if (getAttributeBaseValue(EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE) == 4.5) {
+//            return 2.8 + (3 - getWorld().getDifficulty().getId()) * 0.57 + d;
+//        } else {
+//            return original;
+//        }
     }
 
     @ModifyReturnValue(method = "getEntityInteractionRange", at = @At("TAIL"))
     private double sandek$getEntityInteractionRange(double original) {
+
         double d = getAttributes().hasModifierForAttribute(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE, SandekInteractionRangeManager.ENTITY_INTERACTION_RANGE_MODIFIER_ID) ?
                 getAttributes().getModifierValue(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE, SandekInteractionRangeManager.ENTITY_INTERACTION_RANGE_MODIFIER_ID)
                 : 0;
-        if (isCreative() || isSpectator()) d = 4;
-        if (getAttributeBaseValue(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE) == 3.0) {
-            return 1.55 + d;
-        } else {
-            return original;
-        }
+        return sandek$propertyManager.getBaseEntityReach() + d;
+//        d += Math.min(experienceLevel, 100) * 0.02f;
+//        if (isCreative() || isSpectator()) d = 4;
+//        if (getAttributeBaseValue(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE) == 3.0) {
+//            return 1.55 + (3 - getWorld().getDifficulty().getId()) * 0.57 + d;
+//        } else {
+//            return original;
+//        }
     }
 
     @Override

@@ -8,6 +8,7 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.mob.*;
 import net.minecraft.entity.passive.*;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.ToolItem;
@@ -21,6 +22,7 @@ import net.minecraft.world.World;
 import net.sandek.entity.EntityUtils;
 import net.sandek.entity.ai.goal.*;
 import net.sandek.item.SandekItems;
+import net.sandek.item.armor.ExtraArmorMaterials;
 import net.sandek.item.tool.ExtraToolMaterials;
 import org.apache.commons.compress.utils.Lists;
 import org.jetbrains.annotations.Nullable;
@@ -210,6 +212,10 @@ public abstract class ZombieEntityMixin extends HostileEntity {
         }
 
         if (newStack.getItem() instanceof ToolItem toolItem && toolItem.getMaterial() == ExtraToolMaterials.SILVER) {
+            return false;
+        }
+
+        if (newStack.getItem() instanceof ArmorItem armorItem && armorItem.getMaterial() == ExtraArmorMaterials.SILVER) {
             return false;
         }
 

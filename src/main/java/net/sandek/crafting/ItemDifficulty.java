@@ -12,6 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.collection.DefaultedList;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.World;
 import net.sandek.block.BlockHardness;
 import net.sandek.main.Sandek;
@@ -38,6 +39,11 @@ public class ItemDifficulty {
     private final World world;
     private final RecipeManager recipeManager;
 
+    private ItemDifficulty(World world) {
+        this.world = world;
+        this.recipeManager = world.getRecipeManager();
+    }
+
     public static ItemDifficulty load(World world) {
         ItemDifficulty register = new ItemDifficulty(world);
         register.init();
@@ -54,11 +60,6 @@ public class ItemDifficulty {
 
     public static void addItemsIgnoreRecipe(Item item) {
         ITEM_IGNORE_RECIPES.add(item);
-    }
-
-    private ItemDifficulty(World world) {
-        this.world = world;
-        this.recipeManager = world.getRecipeManager();
     }
 
     public void init() {
@@ -223,29 +224,21 @@ public class ItemDifficulty {
         return world == null;
     }
 
-    public static class Calculator {
-        private final CraftingResultInventory resultSlot;
-        private final RecipeInputInventory input;
-
-        private Calculator(CraftingResultInventory resultSlot, RecipeInputInventory input) {
-            this.resultSlot = resultSlot;
-            this.input = input;
-        }
-
+    public record Calculator(CraftingResultInventory resultSlot, RecipeInputInventory input) {
         @Contract(value = "_, _ -> new", pure = true)
         public static @NotNull ItemDifficulty.Calculator create(CraftingResultInventory resultSlot, RecipeInputInventory input) {
             return new Calculator(resultSlot, input);
         }
 
-        public double calculateTotalCraftingTick(int experienceLevel) {
+        public double calculateTotalCraftingTick(int experienceLevel, Difficulty difficulty) {
             double recipeDiffculty = calculateTotalDifficulty();
             double returnValue;
             if (recipeDiffculty <= 100) returnValue = recipeDiffculty;
             else returnValue = Math.exp(0.8 * Math.log(recipeDiffculty)) + 100;
-            return (returnValue / (1 + 0.02 * experienceLevel));
+            return (returnValue / (1 + 0.02 * experienceLevel)) / (7 - difficulty.getId() * 2);
         }
 
-        protected double calculateTotalDifficulty() {
+        private double calculateTotalDifficulty() {
             double returnValue = getItemPunishDifficulty(resultSlot.getStack(0)); // notice that the arg of resultSlot.getStack() is pointless
             for (int slotCount = 0; slotCount < input.size(); slotCount++) {
                 ItemStack stack = input.getStack(slotCount);

@@ -18,7 +18,7 @@ public class NutritionManager {
     private int vitamin = 20;
     private int cellulose = 0;
     private int protein = 40;
-    private float glycemia = 160; // normal: [80,240), low: [0,80), high: [240,480]
+    private float glycemia = 160; // normal: [40,360), low: [0,40), high: [360,480]
 
     public void replenish(NutritionComponent foodNutritions) {
         water = Math.min(water + foodNutritions.water(), MAX_WATER);
@@ -29,6 +29,8 @@ public class NutritionManager {
     }
 
     public void update(PlayerEntity player) {
+        if (player.isCreative() || player.isSpectator()) return;
+
         water -= 0.002f;
         glycemia -= 0.005f;
         if (water < 0) water = 0;
@@ -48,18 +50,18 @@ public class NutritionManager {
     }
 
     public void tryApplyNutritionEffects(PlayerEntity player) {
-        if (player.isCreative() || (player.getHungerManager().getFoodLevel() <= 0 && player.getHungerManager().getSaturationLevel() <= 0)) return;
+        if (player.getHungerManager().getFoodLevel() <= 0 && player.getHungerManager().getSaturationLevel() <= 0) return;
 
         if (glycemia < 40) {
             StatusEffectInstance weaknessEffect = new StatusEffectInstance(StatusEffects.WEAKNESS, 400,
                     MathHelper.floor(4 - Math.max(0, glycemia / 10)));
-            if (!player.getStatusEffects().contains(weaknessEffect))
+            if (!player.hasStatusEffect(StatusEffects.WEAKNESS))
                 player.addStatusEffect(weaknessEffect);
         }
 
-        if (glycemia >= 240) {
+        if (glycemia >= 360) {
             StatusEffectInstance diabetesEffect = new StatusEffectInstance(SandekStatusEffects.DIABETES, 400, 0, false, false, true);
-            if (!player.getStatusEffects().contains(diabetesEffect)) {
+            if (!player.hasStatusEffect(SandekStatusEffects.DIABETES)) {
                 player.addStatusEffect(diabetesEffect);
             }
         }
@@ -67,13 +69,13 @@ public class NutritionManager {
         if (cellulose >= 100 && (player.getHungerManager().getSaturationLevel() > 0 || player.getHungerManager().getFoodLevel() > 0)) {
             StatusEffectInstance regenerationEffect =
                     new StatusEffectInstance(StatusEffects.REGENERATION, 400, MathHelper.floor((cellulose - 60) / 25f), false, false, true);
-            if (!player.getStatusEffects().contains(regenerationEffect)) player.addStatusEffect(regenerationEffect);
+            if (!player.hasStatusEffect(StatusEffects.REGENERATION)) player.addStatusEffect(regenerationEffect);
         }
 
         if (vitamin >= 120 && (player.getHungerManager().getSaturationLevel() > 0 || player.getHungerManager().getFoodLevel() > 0)) {
             StatusEffectInstance strengthEffect =
                     new StatusEffectInstance(StatusEffects.STRENGTH, 400, 2, false, false, true);
-            if (!player.getStatusEffects().contains(strengthEffect)) player.addStatusEffect(strengthEffect);
+            if (!player.hasStatusEffect(StatusEffects.STRENGTH)) player.addStatusEffect(strengthEffect);
         }
 
         int slownessAmplifier;

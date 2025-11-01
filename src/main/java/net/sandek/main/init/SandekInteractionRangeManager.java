@@ -2,6 +2,8 @@ package net.sandek.main.init;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import it.unimi.dsi.fastutil.objects.Object2FloatArrayMap;
+import it.unimi.dsi.fastutil.objects.Object2FloatMap;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.AttributeModifierSlot;
@@ -24,8 +26,8 @@ public class SandekInteractionRangeManager {
     public static final Identifier ENTITY_INTERACTION_RANGE_MODIFIER_ID = Identifier.of(Sandek.ID, "entity_interaction_range");
 
     // non player entities should use these.
-    public static final Map<Item, Float> BLOCK_INTERACTION_RANGE = Maps.newHashMap();
-    public static final Map<Item, Float> ENTITY_INTERACTION_RANGE = Maps.newHashMap();
+    public static final Object2FloatMap<Item> BLOCK_INTERACTION_RANGE = new Object2FloatArrayMap<>();
+    public static final Object2FloatMap<Item> ENTITY_INTERACTION_RANGE = new Object2FloatArrayMap<>();
 
     public static void register(Item item, float extraReach) {
         register(item, extraReach, extraReach);

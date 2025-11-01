@@ -9,6 +9,7 @@ import net.minecraft.client.world.ClientWorld;
 import net.sandek.api.HungerAccessor;
 import net.sandek.api.PlayerDataAccessor;
 import net.sandek.entity.player.NutritionManager;
+import net.sandek.entity.player.PlayerPropertyManager;
 import net.sandek.network.payload.s2c.FoodNutritionPayload;
 import net.sandek.network.payload.s2c.PlayerPropertyUpdatePayload;
 import org.spongepowered.asm.mixin.Mixin;
@@ -35,8 +36,11 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
         });
         ClientPlayNetworking.registerGlobalReceiver(PlayerPropertyUpdatePayload.ID, (payload, context) -> {
             HungerAccessor hungerManager = (HungerAccessor) getHungerManager();
+            PlayerPropertyManager propertyManager = ((PlayerDataAccessor) this).getPropertyManager();
             hungerManager.setMaxFoodValue(payload.maxFoodValue());
             hungerManager.setMaxExhaustion(payload.maxExhaustion());
+            propertyManager.setBaseBlockReach(payload.baseBlockReach());
+            propertyManager.setBaseEntityReach(payload.baseEntityReach());
         });
     }
 

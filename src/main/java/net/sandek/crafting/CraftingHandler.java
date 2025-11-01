@@ -177,7 +177,7 @@ public class CraftingHandler {
         this.craftingTicks = 0;
         this.currentActiveRecipe = recipeEntry;
 
-        double totalCraftingTick = calculator.calculateTotalCraftingTick(player.experienceLevel);
+        double totalCraftingTick = calculator.calculateTotalCraftingTick(player.experienceLevel, player.getWorld().getDifficulty());
         if (currentCraftingTableLevel > 1) totalCraftingTick /= 1.2;
         if (player.isCreative()) totalCraftingTick = 20;
         this.totalCraftingTicks = MathHelper.ceil(totalCraftingTick);

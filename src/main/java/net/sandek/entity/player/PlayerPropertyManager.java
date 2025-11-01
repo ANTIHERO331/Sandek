@@ -24,14 +24,18 @@ public class PlayerPropertyManager {
      */
     public static final String MAX_FOOD_VALUE_KEY = "MaxFoodValue";
     public static final String MAX_EXHAUSTION_KEY = "MaxExhaustion";
+    public static final String BASE_BLOCK_REACH_KEY = "BaseBlockReach";
+    public static final String BASE_ENTITY_REACH_KEY = "BaseEntityReach";
     private final PlayerEntity player;
     private final World world;
     private final UUID playerUuid;
     private final int entityId;
+    private int cachedExperienceLevel = -1;
     private float maxHealth;
     private int maxFoodValue;
     private float maxExhaustion;
-    private int cachedExperienceLevel = -1;
+    private double baseBlockReach;
+    private double baseEntityReach;
 
     public PlayerPropertyManager(PlayerEntity player) {
         this.player = player;
@@ -46,18 +50,24 @@ public class PlayerPropertyManager {
         this.maxHealth = f;
         this.maxFoodValue = f;
         this.maxExhaustion = 1.2f + (3 - world.getDifficulty().getId()) * 0.4f;
+        this.baseBlockReach = 2.8 + (3 - world.getDifficulty().getId()) * 0.57;
+        this.baseEntityReach = 1.6 + (3 - world.getDifficulty().getId()) * 0.57;
     }
 
     public void writeNbt(NbtCompound nbt) {
         nbt.putFloat(MAX_HEALTH_KEY, maxHealth);
         nbt.putByte(MAX_FOOD_VALUE_KEY, (byte) maxFoodValue);
         nbt.putFloat(MAX_EXHAUSTION_KEY, maxExhaustion);
+        nbt.putDouble(BASE_BLOCK_REACH_KEY, baseBlockReach);
+        nbt.putDouble(BASE_ENTITY_REACH_KEY, baseEntityReach);
     }
 
     public void readNbt(NbtCompound nbt) {
         maxHealth = nbt.getFloat(MAX_HEALTH_KEY);
         maxFoodValue = nbt.getByte(MAX_FOOD_VALUE_KEY);
         maxExhaustion = nbt.getFloat(MAX_EXHAUSTION_KEY);
+        baseBlockReach = nbt.getDouble(BASE_BLOCK_REACH_KEY);
+        baseEntityReach = nbt.getDouble(BASE_ENTITY_REACH_KEY);
     }
 
     public void updateProperties(int experienceLevel) {
@@ -71,6 +81,8 @@ public class PlayerPropertyManager {
             this.maxHealth = calculated;
             this.maxFoodValue = calculated;
             this.maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * iterator);
+            this.baseBlockReach = 2.8 + Math.min(cachedExperienceLevel, 100) * 0.02;
+            this.baseEntityReach = 1.6 + Math.min(cachedExperienceLevel, 100) * 0.02;
 
             var healthAttribute = player.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
             if (healthAttribute != null) {
@@ -105,7 +117,23 @@ public class PlayerPropertyManager {
     }
 
     private void updateToClientPlayer(ServerPlayerEntity serverPlayer) {
-        ServerPlayNetworking.send(serverPlayer, new PlayerPropertyUpdatePayload((byte) maxFoodValue, maxExhaustion));
+        ServerPlayNetworking.send(serverPlayer, new PlayerPropertyUpdatePayload((byte) maxFoodValue, maxExhaustion, baseBlockReach, baseEntityReach));
+    }
+
+    public double getBaseBlockReach() {
+        return baseBlockReach;
+    }
+
+    public void setBaseBlockReach(double baseBlockReach) {
+        this.baseBlockReach = baseBlockReach;
+    }
+
+    public double getBaseEntityReach() {
+        return baseEntityReach;
+    }
+
+    public void setBaseEntityReach(double baseEntityReach) {
+        this.baseEntityReach = baseEntityReach;
     }
 
     public float getMaxHealth() {
