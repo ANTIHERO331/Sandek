@@ -30,7 +30,7 @@ public class ItemHarvestLevel {
         }
     }
 
-    public static void init() {
+    public static void bootstrap() {
         if (freeze) {
             Sandek.LOGGER.error("Initialized item harvest level twice");
             return;

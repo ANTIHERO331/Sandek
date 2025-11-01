@@ -67,7 +67,7 @@ public class ConsumeItemGoal extends Goal {
                 && consumptionPredicate.test(preferredHandStack)
                 && mob.prefersNewEquipment(preferredHandStack, preferredHandStack)
                 && mob.getHealth() < mob.getMaxHealth()
-                && mob.getRandom().nextDouble() < (1 - mob.getHealth() / mob.getMaxHealth()) / 100;
+                && mob.getRandom().nextDouble() < (1 - mob.getHealth() / mob.getMaxHealth()) / 5;
     }
 
     @Override

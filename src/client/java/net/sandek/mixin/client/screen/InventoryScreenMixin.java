@@ -17,7 +17,7 @@ import net.minecraft.util.math.MathHelper;
 import net.sandek.api.PlayerDataAccessor;
 import net.sandek.client.screen.PlayerStatsOverlay;
 import net.sandek.client.screen.TickedCraftingScreen;
-import net.sandek.entity.player.SandekNutritionManager;
+import net.sandek.entity.player.NutritionManager;
 import net.sandek.network.payload.c2s.NutritionTooltipNotifierPayload;
 import net.sandek.network.payload.s2c.*;
 import net.sandek.screen.TickedCraftingScreenHandler;
@@ -53,7 +53,7 @@ public abstract class InventoryScreenMixin extends AbstractInventoryScreen<Playe
     @Unique
     PlayerEntity sandek$player;
     @Unique
-    SandekNutritionManager nutritionManager;
+    NutritionManager nutritionManager;
 
     public InventoryScreenMixin(PlayerScreenHandler screenHandler, PlayerInventory playerInventory, Text text) {
         super(screenHandler, playerInventory, text);
@@ -144,11 +144,11 @@ public abstract class InventoryScreenMixin extends AbstractInventoryScreen<Playe
 
             List<Text> tooltip = List.of(
                     Text.translatable("gui.sandek.tooltip.nutrition.head").withColor(0x4CE475),
-                    Text.translatable("gui.sandek.tooltip.nutrition.water", Text.literal(String.format("%.1f", nutritionManager.getWater())).withColor(0xE1944B), Text.literal(String.format("%.1f", SandekNutritionManager.MAX_WATER)).withColor(0x7C6D5F)),
-                    Text.translatable("gui.sandek.tooltip.nutrition.vitamin", Text.literal(String.valueOf(nutritionManager.getVitamin())).withColor(0xE1944B), Text.literal(String.valueOf(SandekNutritionManager.MAX_VITAMIN)).withColor(0x7C6D5F)),
-                    Text.translatable("gui.sandek.tooltip.nutrition.cellulose", Text.literal(String.valueOf(nutritionManager.getCellulose())).withColor(0xE1944B), Text.literal(String.valueOf(SandekNutritionManager.MAX_CELLULOSE)).withColor(0x7C6D5F)),
-                    Text.translatable("gui.sandek.tooltip.nutrition.protein", Text.literal(String.valueOf(nutritionManager.getProtein())).withColor(0xE1944B), Text.literal(String.valueOf(SandekNutritionManager.MAX_PROTEIN)).withColor(0x7C6D5F)),
-                    Text.translatable("gui.sandek.tooltip.nutrition.glycemia", Text.literal(String.format("%.1f", nutritionManager.getGlycemia())).withColor(0xE1944B), Text.literal(String.format("%.1f", SandekNutritionManager.MAX_GLYCEMIA)).withColor(0x7C6D5F))
+                    Text.translatable("gui.sandek.tooltip.nutrition.water", Text.literal(String.format("%.1f", nutritionManager.getWater())).withColor(0xE1944B), Text.literal(String.format("%.1f", NutritionManager.MAX_WATER)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.vitamin", Text.literal(String.valueOf(nutritionManager.getVitamin())).withColor(0xE1944B), Text.literal(String.valueOf(NutritionManager.MAX_VITAMIN)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.cellulose", Text.literal(String.valueOf(nutritionManager.getCellulose())).withColor(0xE1944B), Text.literal(String.valueOf(NutritionManager.MAX_CELLULOSE)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.protein", Text.literal(String.valueOf(nutritionManager.getProtein())).withColor(0xE1944B), Text.literal(String.valueOf(NutritionManager.MAX_PROTEIN)).withColor(0x7C6D5F)),
+                    Text.translatable("gui.sandek.tooltip.nutrition.glycemia", Text.literal(String.format("%.1f", nutritionManager.getGlycemia())).withColor(0xE1944B), Text.literal(String.format("%.1f", NutritionManager.MAX_GLYCEMIA)).withColor(0x7C6D5F))
             );
             context.drawTooltip(this.textRenderer, tooltip, mouseX, mouseY);
         }

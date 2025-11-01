@@ -9,6 +9,8 @@ import net.minecraft.item.*;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.TagKey;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.*;
 import net.minecraft.world.World;
@@ -82,5 +84,15 @@ public abstract class AxeItemMixin extends MiningToolItem implements Parryable {
     @Override
     public float getDamageDecreaseRate(Entity attacker) {
         return 0.5f;
+    }
+
+    @Override
+    public int getBlockingDelay(ItemStack stack) {
+        return 0;
+    }
+
+    @Override
+    public SoundEvent getBlockingSound() {
+        return SoundEvents.ENTITY_PLAYER_HURT;
     }
 }

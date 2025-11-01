@@ -8,7 +8,7 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 import net.sandek.api.HungerAccessor;
 import net.sandek.api.PlayerDataAccessor;
-import net.sandek.entity.player.SandekNutritionManager;
+import net.sandek.entity.player.NutritionManager;
 import net.sandek.network.payload.s2c.FoodNutritionPayload;
 import net.sandek.network.payload.s2c.PlayerPropertyUpdatePayload;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,7 +26,7 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
     private void sandek$initReceiver(CallbackInfo ci) {
         ClientPlayNetworking.registerGlobalReceiver(FoodNutritionPayload.ID, (payload, context) -> {
             PlayerDataAccessor player = (PlayerDataAccessor) this;
-            SandekNutritionManager nutritionManager = player.getNutritionManager();
+            NutritionManager nutritionManager = player.getNutritionManager();
             nutritionManager.setWater(payload.water());
             nutritionManager.setVitamin(payload.vitamin());
             nutritionManager.setCellulose(payload.cellulose());

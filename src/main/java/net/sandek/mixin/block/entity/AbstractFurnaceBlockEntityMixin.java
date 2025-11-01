@@ -15,7 +15,6 @@ import net.minecraft.util.math.BlockPos;
 import net.sandek.api.LeveledFurnace;
 import net.sandek.crafting.RecipeProperties;
 import net.sandek.item.fuel.HeatLevels;
-import net.sandek.main.Sandek;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -48,9 +47,6 @@ public abstract class AbstractFurnaceBlockEntityMixin extends LockableContainerB
         int recipeLevel = RecipeProperties.getCookingRecipeLevel(recipe.id());
         int fuelHeatLevel = HeatLevels.get(slots.get(1).getItem());
         boolean match = recipeLevel <= furnaceLevel && recipeLevel <= fuelHeatLevel;
-        Sandek.LOGGER.info("furnaceLevel: {}", furnaceLevel);
-        Sandek.LOGGER.info("recipeLevel: {}", recipeLevel);
-        Sandek.LOGGER.info("fuelHeatLevel: {}", fuelHeatLevel);
 
         return match && canAcceptRecipeOutput(registryManager, recipe, slots, count);
     }

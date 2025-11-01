@@ -9,6 +9,7 @@ import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Util;
 import net.sandek.block.CraftingTableBlock;
 import net.sandek.block.entity.OvenBlockEntity;
+import net.sandek.entity.effect.SandekStatusEffects;
 import net.sandek.item.SandekItems;
 import net.sandek.item.armor.ExtraArmorMaterials;
 import net.sandek.item.tool.*;
@@ -186,6 +187,8 @@ class SandekCNLanguageGen extends FabricLanguageProvider {
         for (int i = 1; i < 20; i++) {
             translationBuilder.add("item.sandek.tooltip.harvest_level." + i, "挖掘等级 " + getRomanNumber(i));
         }
+        translationBuilder.add(SandekStatusEffects.DIABETES.value(), "高血糖");
+        translationBuilder.add(SandekStatusEffects.DEHYDRATION.value(), "脱水");
     }
 
     public String mergeArmorItemTranslation(ArmorItem armorItem) {

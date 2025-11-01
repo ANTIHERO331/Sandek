@@ -3,7 +3,7 @@ package net.sandek.network.payload;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.sandek.api.PlayerDataAccessor;
-import net.sandek.entity.player.SandekNutritionManager;
+import net.sandek.entity.player.NutritionManager;
 import net.sandek.network.payload.c2s.NutritionTooltipNotifierPayload;
 import net.sandek.network.payload.s2c.*;
 
@@ -13,7 +13,7 @@ public class SandekPayloadTypes {
     private static void initServerReceiver() {
         ServerPlayNetworking.registerGlobalReceiver(NutritionTooltipNotifierPayload.ID, (payload, context) -> {
             PlayerDataAccessor player = (PlayerDataAccessor) context.player();
-            SandekNutritionManager nutritionManager = player.getNutritionManager();
+            NutritionManager nutritionManager = player.getNutritionManager();
             ServerPlayNetworking.send(context.player(), new FoodNutritionPayload(
                     nutritionManager.getWater(),
                     nutritionManager.getVitamin(),

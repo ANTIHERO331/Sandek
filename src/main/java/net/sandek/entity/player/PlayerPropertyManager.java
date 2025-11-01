@@ -66,29 +66,27 @@ public class PlayerPropertyManager {
 
             HungerManager hungerManager = player.getHungerManager();
 
-            if (experienceLevel % 5 == 0) {
-                int iterator = Math.max(0, MathHelper.floor(cachedExperienceLevel / 5f));
-                int calculated = Math.min(20, calcBaseValue() + 2 * iterator);
-                this.maxHealth = calculated;
-                this.maxFoodValue = calculated;
-                this.maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * iterator);
+            int iterator = Math.max(0, MathHelper.floor(cachedExperienceLevel / 5f));
+            int calculated = Math.min(20, calcBaseValue() + 2 * iterator);
+            this.maxHealth = calculated;
+            this.maxFoodValue = calculated;
+            this.maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * iterator);
 
-                var healthAttribute = player.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
-                if (healthAttribute != null) {
-                    healthAttribute.setBaseValue(maxHealth);
-                    if (player.getHealth() > player.getMaxHealth())
-                        player.damage(world.getDamageSources().generic(), player.getHealth() - getMaxHealth());
-                }
-                var hungerAccessor = (HungerAccessor) hungerManager;
-                hungerAccessor.setMaxFoodValue(maxFoodValue);
-                hungerAccessor.setMaxExhaustion(maxExhaustion);
+            var healthAttribute = player.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
+            if (healthAttribute != null) {
+                healthAttribute.setBaseValue(maxHealth);
+                if (player.getHealth() > player.getMaxHealth())
+                    player.damage(world.getDamageSources().generic(), player.getHealth() - getMaxHealth());
+            }
+            var hungerAccessor = (HungerAccessor) hungerManager;
+            hungerAccessor.setMaxFoodValue(maxFoodValue);
+            hungerAccessor.setMaxExhaustion(maxExhaustion);
 
-                if (hungerManager.getFoodLevel() > maxFoodValue) {
-                    hungerManager.setFoodLevel(maxFoodValue);
-                }
-                if (hungerManager.getSaturationLevel() > maxFoodValue) {
-                    hungerManager.setSaturationLevel(maxFoodValue);
-                }
+            if (hungerManager.getFoodLevel() > maxFoodValue) {
+                hungerManager.setFoodLevel(maxFoodValue);
+            }
+            if (hungerManager.getSaturationLevel() > maxFoodValue) {
+                hungerManager.setSaturationLevel(maxFoodValue);
             }
 
             var attackDamageAttribute = player.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE);

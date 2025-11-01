@@ -6,7 +6,6 @@ import net.minecraft.block.Blocks;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.HungerManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.registry.tag.BlockTags;
@@ -22,12 +21,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
-import net.sandek.api.PlayerDataAccessor;
 import net.sandek.api.TickedUsage;
 import net.sandek.component.NutritionComponent;
 import net.sandek.component.SandekComponentTypes;
-import net.sandek.component.type.VanillaFoodNutritions;
-import net.sandek.entity.player.SandekNutritionManager;
 import net.sandek.world.SandekGameRules;
 
 import java.util.function.UnaryOperator;
@@ -78,21 +74,9 @@ public class BeverageBowlItem extends Item {
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
         if (user instanceof PlayerEntity player) {
             if (!world.isClient) Criteria.CONSUME_ITEM.trigger((ServerPlayerEntity) player, stack);
-            HungerManager hungerManager = player.getHungerManager();
-            SandekNutritionManager nutritionManager = ((PlayerDataAccessor) player).getNutritionManager();
             FoodComponent foodComponent = stack.get(DataComponentTypes.FOOD);
-            NutritionComponent nutritions = VanillaFoodNutritions.getNutritions(stack);
-
-            if (foodComponent != null) {
-                hungerManager.add(foodComponent.nutrition(), foodComponent.saturation());
-            }
-            if (nutritions != null) {
-                nutritionManager.replenish(nutritions);
-            }
-
-            ItemStack output = new ItemStack(Items.BOWL, 1);
             user.emitGameEvent(GameEvent.DRINK);
-            return ItemUsage.exchangeStack(stack, player, output);
+            return user.eatFood(world, stack, foodComponent);
         }
 
         return stack;

@@ -2,7 +2,6 @@ package net.sandek.component.type;
 
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.PotionItem;
 import net.minecraft.registry.Registries;
 import net.sandek.component.NutritionComponent;
@@ -14,10 +13,6 @@ import static net.minecraft.item.Items.*;
 
 public class VanillaFoodNutritions {
     public static void init() {}
-
-    public static NutritionComponent getNutritions(ItemStack stack) {
-        return stack.getOrDefault(SandekComponentTypes.NUTRITION, null);
-    }
 
     public static void add(Item item, float water, int vitamin, int cellulose, int protein, int sugar) {
         add(item, new NutritionComponent(water, vitamin, cellulose, protein, sugar));
@@ -53,6 +48,7 @@ public class VanillaFoodNutritions {
 
     static {
         add(PUMPKIN_SEEDS, 0.02f, 2, 1, 0, 0);
+        add(COCOA_BEANS, 0.02f, 0, 3, 0, 0);
         add(EGG, 1.2f, 0, 0, 16, 0);
         add(SUGAR, 0, 0, 0, 0, 80);
         addFruit(APPLE, 1.6f, 20, 8, 10);

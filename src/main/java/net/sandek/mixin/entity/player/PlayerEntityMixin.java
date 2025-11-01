@@ -1,7 +1,5 @@
 package net.sandek.mixin.entity.player;
 
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
@@ -15,19 +13,14 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.HungerManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.*;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.tag.DamageTypeTags;
-import net.minecraft.registry.tag.EntityTypeTags;
 import net.minecraft.screen.ScreenHandler;
-import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.sandek.api.HungerAccessor;
@@ -36,10 +29,10 @@ import net.sandek.api.TickedUsage;
 import net.sandek.block.BlockHardness;
 import net.sandek.block.BlockMiningLevel;
 import net.sandek.component.NutritionComponent;
-import net.sandek.component.type.VanillaFoodNutritions;
+import net.sandek.component.SandekComponentTypes;
 import net.sandek.crafting.CraftingHandler;
+import net.sandek.entity.player.NutritionManager;
 import net.sandek.entity.player.PlayerPropertyManager;
-import net.sandek.entity.player.SandekNutritionManager;
 import net.sandek.item.Parryable;
 import net.sandek.item.tool.*;
 import net.sandek.main.init.SandekInteractionRangeManager;
@@ -78,7 +71,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     PlayerInventory inventory;
 
     @Unique
-    private final SandekNutritionManager sandek$nutritionManager = new SandekNutritionManager();
+    private final NutritionManager sandek$nutritionManager = new NutritionManager();
     @Unique
     private final CraftingHandler craftingHandler = new CraftingHandler((PlayerEntity) (Object) this);
     @Unique
@@ -103,6 +96,16 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;wakeUp(ZZ)V"))
     private void sandek$invalidate(PlayerEntity instance, boolean skipSleepTimer, boolean updateSleepingPlayers) {
+    }
+
+    @ModifyConstant(method = "getMaxRelativeHeadRotation", constant = @Constant(floatValue = 15.0f))
+    private float sandek$getRelativeRotation(float constant) {
+        ItemStack stack = getStackInHand(getActiveHand());
+        if (stack.getItem() instanceof Parryable parryable) {
+            return parryable.getMaxRelativeHeadRotation();
+        } else {
+            return 15.0f;
+        }
     }
 
     @Inject(method = "getNextLevelExperience", at = @At(value = "HEAD"), cancellable = true)
@@ -140,38 +143,11 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     private float sandek$applyToolCriticalBonus(float value) {
         Item mainHandWeapon = getMainHandStack().getItem();
         return switch (mainHandWeapon) {
-            case BattleaxeItem battleaxeItem -> 2.3f;
-            case AxeItem axeItem -> 1.8f;
-            case HammerItem hammerItem -> 2.0f;
+            case BattleaxeItem battleaxeItem -> 2.0f;
+            case HammerItem hammerItem -> 1.8f;
+            case AxeItem axeItem -> 1.6f;
             default -> value;
         };
-    }
-
-    @Definition(id = "vec3d", local = @Local(type = Vec3d.class))
-    @Definition(id = "target", local = @Local(type = Entity.class, argsOnly = true))
-    @Definition(id = "getVelocity", method = "Lnet/minecraft/entity/Entity;getVelocity()Lnet/minecraft/util/math/Vec3d;")
-    @Expression("vec3d = target.getVelocity()")
-    @ModifyVariable(method = "attack", at = @At("MIXINEXTRAS:EXPRESSION"), name = "i")
-    private float sandek$applyDaggerDamage(float value, @Local(argsOnly = true) Entity target) {
-        if (target instanceof HostileEntity mobEntity && getMainHandStack().getItem() instanceof DaggerItem && !(getMainHandStack().getItem() instanceof KnifeItem)) {
-            if (mobEntity.getTarget() == null || mobEntity.getTarget() != this || !mobEntity.canSee(mobEntity.getTarget())) {
-                this.getWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, this.getSoundCategory(), 1.0F, 1.0F);
-                this.addCritParticles(target);
-                return value * 2.5f;
-            }
-        }
-        return value;
-    }
-
-    @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;damage(Lnet/minecraft/entity/damage/DamageSource;F)Z", ordinal = 0), index = 1)
-    private float sandek$modify(float amount, @Local(argsOnly = true) Entity target) {
-        if (getMainHandStack().getItem() instanceof ToolItem toolItem) {
-            if (toolItem.getMaterial() == ExtraToolMaterials.SILVER
-                    && target.getType().isIn(EntityTypeTags.SENSITIVE_TO_SMITE)) {
-                amount += 2.5f;
-            }
-        }
-        return amount;
     }
 
     @Inject(method = "damage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;dropShoulderEntities()V"))
@@ -179,15 +155,14 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         ((HungerAccessor) hungerManager).setHealTickTimer(0);
     }
 
-    @ModifyVariable(method = "applyDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;applyArmorToDamage(Lnet/minecraft/entity/damage/DamageSource;F)F"), argsOnly = true)
-    private float sandek$applyParryToDamage(float amount, @Local(argsOnly = true) DamageSource source) {
-        ItemStack stack = getStackInHand(getActiveHand());
-        if (isUsingItem() && !source.isIn(DamageTypeTags.BYPASSES_SHIELD) && !(stack.getItem() instanceof ShieldItem)) {
-            if (blockedByShield(source) && stack.getItem() instanceof Parryable parryable) {
-                return amount * (1 - parryable.getDamageDecreaseRate(source.getAttacker()));
-            }
-        }
-        return amount;
+    @Redirect(method = "damageShield", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;isOf(Lnet/minecraft/item/Item;)Z"))
+    private boolean sandek$checkItem(ItemStack instance, Item item) {
+        return instance.getItem() instanceof Parryable;
+    }
+
+    @ModifyArg(method = "damageShield", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;damage(ILnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/EquipmentSlot;)V"))
+    private int sandek$getDamageAmount(int amount) {
+        return amount * 100;
     }
 
     @Inject(method = "readCustomDataFromNbt", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerEntity;hungerManager:Lnet/minecraft/entity/player/HungerManager;", ordinal = 0))
@@ -230,18 +205,12 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
         sandek$nutritionManager.addExhaustion(exhaustion);
     }
 
-    @Redirect(method = "canConsume", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/HungerManager;isNotFull()Z"))
-    private boolean sandek$canConsume(HungerManager instance) {
-        return instance.getFoodLevel() < ((HungerAccessor) instance).getMaxFoodValue();
-    }
-
     @Inject(method = "eatFood", at = @At("HEAD"))
     private void sandek$eatOther(World world, ItemStack stack, FoodComponent foodComponent, CallbackInfoReturnable<ItemStack> cir) {
-        NutritionComponent foodNutrition = VanillaFoodNutritions.getNutritions(stack);
+        NutritionComponent foodNutrition = stack.get(SandekComponentTypes.NUTRITION);
         if (foodNutrition == null) return;
 
-        sandek$nutritionManager.replenish(foodNutrition);
-        if (sandek$nutritionManager.getGlycemia() >= 360 && foodNutrition.sugar() > 20) {
+        if (!world.isClient && sandek$nutritionManager.getGlycemia() >= 360 && foodNutrition.sugar() > 20) {
             StatusEffectInstance nauseaEffect = new StatusEffectInstance(StatusEffects.NAUSEA, 4000, 2);
             addStatusEffect(nauseaEffect);
         }
@@ -314,7 +283,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
     }
 
     @Override
-    public SandekNutritionManager getNutritionManager() {
+    public NutritionManager getNutritionManager() {
         return sandek$nutritionManager;
     }
 

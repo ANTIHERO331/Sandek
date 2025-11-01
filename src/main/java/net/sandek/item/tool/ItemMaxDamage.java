@@ -9,7 +9,7 @@ import net.sandek.main.Sandek;
 public final class ItemMaxDamage {
     private static boolean freeze;
 
-    public static void init() {
+    public static void bootstrap() {
         if (freeze) {
             Sandek.LOGGER.error("Initialized item durability modification twice");
             return;
@@ -37,6 +37,10 @@ public final class ItemMaxDamage {
         register(ToolMaterials.IRON, 3200);
         register(ToolMaterials.DIAMOND, 6400);
         register(ToolMaterials.NETHERITE, 51200);
+        for (ExtraToolMaterials toolMaterial : ExtraToolMaterials.values()) {
+            register(toolMaterial, toolMaterial.getDurability());
+        }
+        register(Items.SHIELD, 33600);
     }
 
     public static int getMultiplier(ToolItem toolItem) {

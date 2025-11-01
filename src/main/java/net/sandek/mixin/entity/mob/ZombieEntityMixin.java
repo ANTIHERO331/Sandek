@@ -2,7 +2,6 @@ package net.sandek.mixin.entity.mob;
 
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
-import net.minecraft.entity.ai.goal.FleeEntityGoal;
 import net.minecraft.entity.ai.goal.RevengeGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -21,7 +20,6 @@ import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
 import net.sandek.entity.EntityUtils;
 import net.sandek.entity.ai.goal.*;
-import net.sandek.entity.mob.ZombieVisibilityCache;
 import net.sandek.item.SandekItems;
 import net.sandek.item.tool.ExtraToolMaterials;
 import org.apache.commons.compress.utils.Lists;
@@ -203,6 +201,10 @@ public abstract class ZombieEntityMixin extends HostileEntity {
 
     @Override
     public boolean prefersNewEquipment(ItemStack newStack, ItemStack oldStack) {
+        if (newStack.isOf(Items.ROTTEN_FLESH)) {
+            return false;
+        }
+
         if (getHealth() < getMaxHealth()) {
             return newStack.isIn(ItemTags.MEAT);
         }

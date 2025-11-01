@@ -21,6 +21,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import net.sandek.api.CurrentBreakingPosGetter;
+import net.sandek.block.BlockHardness;
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -76,7 +77,9 @@ public abstract class ClientPlayerInteractionManagerMixin implements CurrentBrea
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/tutorial/TutorialManager;onBlockBreaking(Lnet/minecraft/client/world/ClientWorld;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;F)V", shift = At.Shift.AFTER, ordinal = 1)
     )
     private void sandek$onProgressUpdated(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir) {
-        float delta = this.client.world.getBlockState(pos).calcBlockBreakingDelta(this.client.player, this.client.player.getWorld(), pos) * 16;
+        BlockState state = this.client.world.getBlockState(pos);
+        if (BlockHardness.isPortable(state)) return;
+        float delta = state.calcBlockBreakingDelta(this.client.player, this.client.world, pos) * 16;
         Random random = Random.create();
         if (delta > 0 && random.nextDouble() < delta * 4) client.particleManager.addBlockBreakingParticles(pos, direction);
     }

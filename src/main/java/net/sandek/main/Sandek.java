@@ -15,8 +15,6 @@ import net.sandek.entity.effect.SandekStatusEffects;
 import net.sandek.item.SandekItemGroupManager;
 import net.sandek.item.SandekItems;
 import net.sandek.item.food.VanillaFoodItems;
-import net.sandek.item.tool.ItemHarvestLevel;
-import net.sandek.item.tool.ItemMaxDamage;
 import net.sandek.main.config.SandekConfig;
 import net.sandek.main.debug.DebuggingContext;
 import net.sandek.main.registry.SandekEventHandler;
@@ -63,8 +61,6 @@ public class Sandek implements ModInitializer {
         SandekMemoryModuleTypes.init();
         BiomeFeatureManager.init();
 
-        ItemHarvestLevel.init();
-        ItemMaxDamage.init();
         SandekEventHandler.init();
         SandekPayloadTypes.init();
     }

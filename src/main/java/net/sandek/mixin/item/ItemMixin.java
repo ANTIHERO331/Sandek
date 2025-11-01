@@ -4,11 +4,15 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.block.BlockState;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.component.type.ToolComponent;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ToolItem;
+import net.minecraft.registry.tag.EntityTypeTags;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.math.BlockPos;
@@ -16,6 +20,7 @@ import net.minecraft.world.World;
 import net.sandek.api.TickedUsage;
 import net.sandek.block.BlockHardness;
 import net.sandek.entity.effect.SandekStatusEffects;
+import net.sandek.item.tool.ExtraToolMaterials;
 import net.sandek.world.SandekGameRules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -53,5 +58,16 @@ public abstract class ItemMixin {
             i *= (user.getStatusEffect(SandekStatusEffects.DIABETES).getAmplifier());
         }
         return i;
+    }
+
+    @Inject(method = "getBonusAttackDamage", at = @At("TAIL"), cancellable = true)
+    private void sandek$bonusIfSilver(Entity target, float baseAttackDamage, DamageSource damageSource, CallbackInfoReturnable<Float> cir) {
+        Item item = (Item) (Object) this;
+        if (item instanceof ToolItem toolItem) {
+            if (toolItem.getMaterial() == ExtraToolMaterials.SILVER
+                    && target.getType().isIn(EntityTypeTags.SENSITIVE_TO_SMITE)) {
+                cir.setReturnValue(2.5f);
+            }
+        }
     }
 }

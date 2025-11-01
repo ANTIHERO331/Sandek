@@ -2,6 +2,8 @@ package net.sandek.mixin.registry;
 
 import net.minecraft.registry.Registries;
 import net.sandek.block.SandekFallingBlockManager;
+import net.sandek.item.tool.ItemHarvestLevel;
+import net.sandek.item.tool.ItemMaxDamage;
 import net.sandek.main.init.SandekArmorManager;
 import net.sandek.main.init.SandekInteractionRangeManager;
 import net.sandek.main.Sandek;
@@ -23,6 +25,8 @@ public abstract class RegistriesMixin {
         SandekArmorManager.bootstrap();
         VanillaStatusEffectsModifier.bootstrap();
         VanillaItemDurabilityModifier.bootstrap();
+        ItemHarvestLevel.bootstrap();
+        ItemMaxDamage.bootstrap();
         Sandek.LOGGER.info("Sandek gameplay modification initialized in {}ms", System.currentTimeMillis() - cur);
     }
 }

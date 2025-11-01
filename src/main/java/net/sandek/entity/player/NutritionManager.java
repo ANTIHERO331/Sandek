@@ -9,7 +9,7 @@ import net.minecraft.util.math.MathHelper;
 import net.sandek.component.NutritionComponent;
 import net.sandek.entity.effect.SandekStatusEffects;
 
-public class SandekNutritionManager {
+public class NutritionManager {
     public static final float MAX_WATER = 300;
     public static final int MAX_VITAMIN = 160, MAX_CELLULOSE = 160, MAX_PROTEIN = 160;
     public static final float MAX_GLYCEMIA = 480;
@@ -30,7 +30,7 @@ public class SandekNutritionManager {
 
     public void update(PlayerEntity player) {
         water -= 0.002f;
-        glycemia -= 0.008f;
+        glycemia -= 0.005f;
         if (water < 0) water = 0;
         if (glycemia < 0) glycemia = 0;
 
@@ -50,9 +50,9 @@ public class SandekNutritionManager {
     public void tryApplyNutritionEffects(PlayerEntity player) {
         if (player.isCreative() || (player.getHungerManager().getFoodLevel() <= 0 && player.getHungerManager().getSaturationLevel() <= 0)) return;
 
-        if (glycemia < 80) {
+        if (glycemia < 40) {
             StatusEffectInstance weaknessEffect = new StatusEffectInstance(StatusEffects.WEAKNESS, 400,
-                    MathHelper.floor(8 - Math.max(0, glycemia / 10)));
+                    MathHelper.floor(4 - Math.max(0, glycemia / 10)));
             if (!player.getStatusEffects().contains(weaknessEffect))
                 player.addStatusEffect(weaknessEffect);
         }

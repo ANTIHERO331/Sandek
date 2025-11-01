@@ -13,7 +13,7 @@ public abstract class HandledScreenMixin  extends Screen {
 
 //    @Inject(method = "drawMouseoverTooltip", at = @At("TAIL"))
 //    private void sandek$drawFoodTooltips(DrawContext context, int x, int y, CallbackInfo ci, @Local(name = "itemStack") ItemStack stack) {
-//        SandekNutritionManager.FoodNutritions foodNutritions = SandekNutritionManager.getNutritions(stack.getItem());
+//        NutritionManager.FoodNutritions foodNutritions = NutritionManager.getNutritions(stack.getItem());
 //        if (foodNutritions != null) {
 //            List<Text> tooltip = this.getTooltipFromItem(stack);
 //            foodNutritions.appendTooltip(tooltip, false);

@@ -2,13 +2,36 @@ package net.sandek.item;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.UseAction;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 
 public interface Parryable {
-    UseAction getUseAction(ItemStack stack);
+    /**
+     * @return the decrease rate to damage amount, ranged [0, 1]
+     */
+    default float getDamageDecreaseRate(Entity attacker) {
+        return 1;
+    }
 
-    int getMaxUseTime(ItemStack stack, LivingEntity user);
+    /**
+     * @return ranged [0, 50]
+     * @see PlayerEntity#getMaxRelativeHeadRotation()
+     * @see LivingEntity#getMaxRelativeHeadRotation()
+     */
+    default float getMaxRelativeHeadRotation() {
+        return 15.0f;
+    }
 
-    float getDamageDecreaseRate(Entity attacker);
+    /**
+     * @see LivingEntity#isBlocking()
+     */
+    default int getBlockingDelay(ItemStack stack) {
+        return 5;
+    }
+
+    default SoundEvent getBlockingSound() {
+        return SoundEvents.ITEM_SHIELD_BLOCK;
+    }
 }

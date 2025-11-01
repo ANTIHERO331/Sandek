@@ -4,13 +4,13 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Shearable;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemUsageContext;
-import net.minecraft.item.ShearsItem;
-import net.minecraft.item.ToolMaterial;
+import net.minecraft.item.*;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldEvents;
@@ -52,6 +52,22 @@ public class ShearsToolItem extends ShearsItem {
         }
 
         return super.useOnBlock(context);
+    }
+
+    @Override
+    public ActionResult useOnEntity(ItemStack stack, PlayerEntity user, LivingEntity entity, Hand hand) {
+        if (entity instanceof Shearable shearable) {
+            if (!entity.getWorld().isClient && shearable.isShearable()) {
+                shearable.sheared(SoundCategory.PLAYERS);
+                user.emitGameEvent(GameEvent.SHEAR, user);
+                stack.damage(100, user, LivingEntity.getSlotForHand(hand));
+                return ActionResult.SUCCESS;
+            } else {
+                return ActionResult.CONSUME;
+            }
+        } else {
+            return ActionResult.PASS;
+        }
     }
 
     @Override

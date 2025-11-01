@@ -71,6 +71,7 @@ public abstract class ItemStackMixin implements ComponentHolder {
 
     @Inject(method = "getTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/Item;isEnabled(Lnet/minecraft/resource/featuretoggle/FeatureSet;)Z"))
     private void sandek$appendTail(Item.TooltipContext context, @Nullable PlayerEntity player, TooltipType type, CallbackInfoReturnable<List<Text>> cir, @Local(name = "list") List<Text> list) {
+        NutritionComponent.appendTooltip((ItemStack) (Object) this, list);
         if (this.getMaxDamage() != 0) {
             MutableText dura = Text.translatable("item.durability",
                     Text.literal(String.valueOf(this.getMaxDamage() - this.getDamage())).withColor(getItemBarColor()),
@@ -78,8 +79,6 @@ public abstract class ItemStackMixin implements ComponentHolder {
             );
             list.add(dura);
         }
-
-        NutritionComponent.appendTooltip((ItemStack) (Object) this, list);
 
         if (type.isAdvanced()) {
             list.add(Text.literal(Registries.ITEM.getId(this.getItem()).toString()).formatted(Formatting.DARK_GRAY));
