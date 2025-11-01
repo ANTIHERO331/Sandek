@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -20,6 +21,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.event.GameEvent;
 import net.sandek.api.TickedUsage;
@@ -69,17 +71,32 @@ public class SandekEventHandler {
         });
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            ItemStack stack = player.getMainHandStack();
+            ItemStack stack = player.getMainHandStack().copyWithCount(1);
 
+            if (player.getMainHandStack().isEmpty()
+                    && entity instanceof HostileEntity hostileEntity
+                    && world.getDifficulty() == Difficulty.HARD
+                    && world.random.nextDouble() < 0.2) {
+                DamageSource source = world.getDamageSources().mobAttack(hostileEntity);
+                player.damage(source, 1);
+                return ActionResult.PASS;
+            }
+
+            boolean notifiesEffect = false;
             if (stack.isOf(Items.STICK) && world.random.nextDouble() < 0.02f) {
                 player.getMainHandStack().decrement(1);
-                player.spawnItemParticles(stack, 3);
+                notifiesEffect = true;
             } else if (stack.isOf(Items.BONE) && world.random.nextDouble() < 0.01f) {
                 player.getMainHandStack().decrement(1);
-                player.spawnItemParticles(stack, 3);
+                notifiesEffect = true;
             } else if (stack.isOf(Items.BAMBOO) && world.random.nextDouble() < 0.06f) {
                 player.getMainHandStack().decrement(1);
+                notifiesEffect = true;
+            }
+
+            if (notifiesEffect) {
                 player.spawnItemParticles(stack, 3);
+                player.playSound(SoundEvents.ENTITY_ITEM_BREAK);
             }
 
             return ActionResult.PASS;
@@ -94,6 +111,7 @@ public class SandekEventHandler {
 
                 playerEntity.addExperience(GemXpRewards.get(stack.getItem()));
                 playerEntity.spawnItemParticles(stack, 6);
+                playerEntity.playSound(SoundEvents.BLOCK_GLASS_BREAK, 0.1f, 0.25f);
                 ItemUsage.exchangeStack(stack, playerEntity, ItemStack.EMPTY);
 
                 return TypedActionResult.success(stack, world.isClient);

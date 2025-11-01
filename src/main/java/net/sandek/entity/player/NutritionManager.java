@@ -18,7 +18,7 @@ public class NutritionManager {
     private int vitamin = 20;
     private int cellulose = 0;
     private int protein = 40;
-    private float glycemia = 160; // normal: [40,360), low: [0,40), high: [360,480]
+    private float glycemia = 160; // normal: [40,320), low: [0,40), high: [320,480]
 
     public void replenish(NutritionComponent foodNutritions) {
         water = Math.min(water + foodNutritions.water(), MAX_WATER);
@@ -59,7 +59,7 @@ public class NutritionManager {
                 player.addStatusEffect(weaknessEffect);
         }
 
-        if (glycemia >= 360) {
+        if (glycemia >= 320) {
             StatusEffectInstance diabetesEffect = new StatusEffectInstance(SandekStatusEffects.DIABETES, 400, 0, false, false, true);
             if (!player.hasStatusEffect(SandekStatusEffects.DIABETES)) {
                 player.addStatusEffect(diabetesEffect);

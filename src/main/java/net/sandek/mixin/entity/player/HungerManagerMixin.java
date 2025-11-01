@@ -77,7 +77,7 @@ public abstract class HungerManagerMixin implements HungerAccessor {
 
     @ModifyReturnValue(method = "isNotFull", at = @At(value = "TAIL"))
     private boolean sandek$isNotFull(boolean original) {
-        return this.foodLevel < sandek$maxFoodValue || this.saturationLevel < sandek$maxExhaustion;
+        return this.foodLevel < sandek$maxFoodValue || this.saturationLevel < sandek$maxFoodValue;
     }
 
     @ModifyConstant(method = "addExhaustion", constant = @Constant(floatValue = 40.0f))

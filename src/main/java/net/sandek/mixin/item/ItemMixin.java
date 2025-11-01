@@ -55,7 +55,7 @@ public abstract class ItemMixin {
     private int sandek$checkStatusEffect(FoodComponent instance, @Local(argsOnly = true) LivingEntity user) {
         int i = instance.getEatTicks();
         if (user.hasStatusEffect(SandekStatusEffects.DIABETES)) {
-            i *= (user.getStatusEffect(SandekStatusEffects.DIABETES).getAmplifier());
+            i += 8 * (user.getStatusEffect(SandekStatusEffects.DIABETES).getAmplifier() + 1);
         }
         return i;
     }

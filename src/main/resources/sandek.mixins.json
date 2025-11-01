@@ -16,6 +16,7 @@
     "entity.DamageUtilMixin",
     "entity.FallingBlockEntityMixin",
     "entity.LivingEntityMixin",
+    "entity.ai.goal.BowAttackGoalMixin",
     "entity.ai.goal.EscapeDangerGoalMixin",
     "entity.ai.pathing.LandPathNodeMakerMixin",
     "entity.ai.pathing.PathNodeNavigatorMixin",
