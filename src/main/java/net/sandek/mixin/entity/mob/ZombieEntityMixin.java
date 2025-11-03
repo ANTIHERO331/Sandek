@@ -159,7 +159,7 @@ public abstract class ZombieEntityMixin extends HostileEntity {
 
         if (getTarget() != null) {
             if (getTarget().distanceTo(this) < getAttributeValue(EntityAttributes.GENERIC_FOLLOW_RANGE) / 4
-                    && getWorld().getDifficulty().getId() > 1
+                    && getWorld().getDifficulty().getId() > 0
                     && getWorld().getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) {
                 if (!sandek$breakBlockEnabled) {
                     this.goalSelector.add(2, sandek$breakBlockGoal);
