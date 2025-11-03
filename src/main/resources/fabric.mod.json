@@ -7,7 +7,7 @@
 	"authors": [
 		"Antihero"
 	],
-	"license": "GPLv3",
+	"license": "MIT",
 	"icon": "assets/sandek/icon.png",
 	"environment": "*",
 	"entrypoints": {
