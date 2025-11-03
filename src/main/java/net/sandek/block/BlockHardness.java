@@ -34,8 +34,8 @@ public class BlockHardness {
         float f = state.getHardness(world, pos);
         if (f == -1) return -1;
         Block block = state.getBlock();
-        if (SandekRegistries.isRegistryContainsKey(SandekRegistries.REMAPPED_BLOCK_HARDNESS, block)) {
-            f = SandekRegistries.REMAPPED_BLOCK_HARDNESS.get(block);
+        if (SandekRegistries.isRegistryContainsKey(SandekRegistries.BLOCK_HARDNESS, block)) {
+            f = SandekRegistries.BLOCK_HARDNESS.get(block);
         }
         if (isPortable(state)) {
             f *= 0.4f;
@@ -50,7 +50,7 @@ public class BlockHardness {
     public static void add(Block block, float hardness, boolean portable) {
         if (!Registries.BLOCK.getId(block).getNamespace().equals(Identifier.DEFAULT_NAMESPACE))
             Sandek.LOGGER.info("Attempted to remap hardness for non-vanilla block: {}", block);
-        else SandekRegistries.register(SandekRegistries.REMAPPED_BLOCK_HARDNESS, block, hardness, () -> false);
+        else SandekRegistries.register(SandekRegistries.BLOCK_HARDNESS, block, hardness, () -> false);
         if (portable) PORTABLE_BLOCKS.add(block);
     }
 
@@ -73,7 +73,7 @@ public class BlockHardness {
     }
 
     public static void unload() {
-        SandekRegistries.REMAPPED_BLOCK_HARDNESS.clear();
+        SandekRegistries.BLOCK_HARDNESS.clear();
     }
 
     public static void load(InitTimer timer) {

@@ -15,9 +15,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(AbstractBlock.class)
 public abstract class AbstractBlockMixin implements ToggleableFeature {
+    @Redirect(method = "calcBlockBreakingDelta", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/BlockState;getHardness(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;)F"))
+    private float sandek$getHardness(BlockState instance, BlockView world, BlockPos blockPos) {
+        return BlockHardness.get(instance, world, blockPos);
+    }
+
     @ModifyVariable(method = "calcBlockBreakingDelta", at = @At("STORE"), name = "i")
     private int sandek$modifyDivisor(int value, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) PlayerEntity player) {
         return player.getHungerManager().getFoodLevel() > 0 || player.getHungerManager().getSaturationLevel() > 0 ? 30 : 100;

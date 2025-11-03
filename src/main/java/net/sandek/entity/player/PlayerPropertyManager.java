@@ -80,7 +80,7 @@ public class PlayerPropertyManager {
             int calculated = Math.min(20, calcBaseValue() + 2 * iterator);
             this.maxHealth = calculated;
             this.maxFoodValue = calculated;
-            this.maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * iterator);
+            this.maxExhaustion = Math.min(4.0f, 1.2f + 0.4f * ((3 - world.getDifficulty().getId()) + iterator));
             this.baseBlockReach = 2.8 + Math.min(cachedExperienceLevel, 100) * 0.02;
             this.baseEntityReach = 1.6 + Math.min(cachedExperienceLevel, 100) * 0.02;
 
