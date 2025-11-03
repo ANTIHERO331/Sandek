@@ -11,7 +11,7 @@ import net.minecraft.util.math.Box;
 import java.util.List;
 
 public class ZombieEventHandler {
-    public static void onBlockBroken(ServerWorld world, BlockPos pos, double range) {
+    public static void onPlayerBlockBroken(ServerWorld world, BlockPos pos, double range) {
         Box box = Box.of(pos.toCenterPos(), range, range / 2, range);
         PlayerEntity player = world.getClosestPlayer(pos.getX(), pos.getY(), pos.getZ(), range / 2, true);
         List<ZombieEntity> entities = world.getNonSpectatingEntities(ZombieEntity.class, box);
@@ -24,7 +24,7 @@ public class ZombieEventHandler {
         });
     }
 
-    public static void onBreakBlock(ServerWorld world, BlockPos breakingPos, double range) {
+    public static void onMobBreakBlock(ServerWorld world, BlockPos breakingPos, double range) {
         Box box = Box.of(breakingPos.toCenterPos(), range, range / 2, range);
         List<PlayerEntity> entities = world.getNonSpectatingEntities(PlayerEntity.class, box);
         entities.stream().filter(LivingEntity::isSleeping).forEach(player -> {

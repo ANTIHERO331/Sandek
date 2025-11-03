@@ -15,10 +15,7 @@ import net.minecraft.item.ToolItem;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.random.Random;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.LocalDifficulty;
-import net.minecraft.world.ServerWorldAccess;
-import net.minecraft.world.World;
+import net.minecraft.world.*;
 import net.sandek.entity.EntityUtils;
 import net.sandek.entity.ai.goal.*;
 import net.sandek.item.SandekItems;
@@ -142,7 +139,10 @@ public abstract class ZombieEntityMixin extends HostileEntity {
         if (getTarget() != null) {
             if (sandek$toNotifyEntities.isEmpty() && sandek$targetNotifierIterator == 0) {
                 sandek$toNotifyEntities.addAll(getWorld().getEntitiesByClass(ZombieEntity.class, this.getBoundingBox().expand(16, 8, 16),
-                        zombieEntity -> !Objects.equals(zombieEntity, this) && zombieEntity.getTarget() == null && zombieEntity.canSee(getTarget())));
+                        zombieEntity -> !Objects.equals(zombieEntity, this)
+                                && zombieEntity.getTarget() == null
+                                && zombieEntity.canSee(getTarget())
+                                && zombieEntity.distanceTo(getTarget()) < getAttributeValue(EntityAttributes.GENERIC_FOLLOW_RANGE)));
             }
             if (!sandek$toNotifyEntities.isEmpty() && sandek$targetNotifierIterator < sandek$toNotifyEntities.size()) {
                 sandek$toNotifyEntities.get(sandek$targetNotifierIterator).setTarget(getTarget());
@@ -158,7 +158,9 @@ public abstract class ZombieEntityMixin extends HostileEntity {
         }
 
         if (getTarget() != null) {
-            if (getTarget().distanceTo(this) < getAttributeValue(EntityAttributes.GENERIC_FOLLOW_RANGE) / 4) {
+            if (getTarget().distanceTo(this) < getAttributeValue(EntityAttributes.GENERIC_FOLLOW_RANGE) / 4
+                    && getWorld().getDifficulty().getId() > 1
+                    && getWorld().getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) {
                 if (!sandek$breakBlockEnabled) {
                     this.goalSelector.add(2, sandek$breakBlockGoal);
                     sandek$breakBlockEnabled = true;

@@ -12,7 +12,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.RaycastContext;
 import net.sandek.block.BlockMiningLevel;
 import net.sandek.block.BlockHardness;
@@ -63,10 +65,12 @@ public class EntityUtils {
 
     public static int getBlockBreakingTicks(HostileEntity hostile, BlockPos blockPos) {
         BlockState state = hostile.getWorld().getBlockState(blockPos);
+        Difficulty difficulty = hostile.getWorld().getDifficulty();
+        float multiplier = difficulty.getId() / 3f;
         if (state.isAir()) return 0;
         int h = (int) (BlockHardness.get(state.getBlock(), hostile.getWorld()) * 100);
         float f = getBlockBreakingSpeed(hostile, state);
-        return (int) (20 * (h / f));
+        return (int) (20 * (h / f) / multiplier);
     }
 
     public static float getBlockBreakingSpeed(HostileEntity hostile, BlockState blockState) {
@@ -74,6 +78,7 @@ public class EntityUtils {
         ItemEnchantmentsComponent component = stack.get(DataComponentTypes.ENCHANTMENTS);
         float f = stack.getMiningSpeedMultiplier(blockState);
         if (f > 1.0F && component != null) {
+            // TODO i tried my best to deal with these fucking enchantment components
         }
 
         if (StatusEffectUtil.hasHaste(hostile)) {

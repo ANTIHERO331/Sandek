@@ -150,7 +150,7 @@ public class BreakBlockGoal extends Goal {
 
     private void onBreak() {
         if (!world.isClient) {
-            CompletableFuture.runAsync(() -> ZombieEventHandler.onBreakBlock((ServerWorld) world, posToMine, 4));
+            CompletableFuture.runAsync(() -> ZombieEventHandler.onMobBreakBlock((ServerWorld) world, posToMine, 4));
         }
     }
 

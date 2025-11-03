@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.function.BooleanSupplier;
 
 public class SandekRegistries {
+    // Use of these is not recommended; it will be replaced with a more accessible one soon after
     public static final Map<Item, Double> ITEM_DIFFICULTY = Maps.newHashMap();
     public static final Map<Item, Double> ITEM_PUNISH_DIFFICULTY = Maps.newHashMap();
     public static final Map<Identifier, Integer> CRAFTING_RECIPE_LEVEL = Maps.newHashMap();
