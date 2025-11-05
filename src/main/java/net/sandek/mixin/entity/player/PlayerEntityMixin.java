@@ -54,8 +54,6 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @Shadow public abstract boolean damage(DamageSource source, float amount);
 
-    @Shadow public abstract void addCritParticles(Entity target);
-
     @Shadow public abstract boolean isCreative();
 
     @Shadow public ScreenHandler currentScreenHandler;
@@ -218,6 +216,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @ModifyReturnValue(method = "getBlockInteractionRange", at = @At("TAIL"))
     private double sandek$getBlockInteractionRange(double original) {
+        if (this.isCreative()) return original;
         double d = getAttributes().hasModifierForAttribute(EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE, SandekInteractionRangeManager.BLOCK_INTERACTION_RANGE_MODIFIER_ID) ?
                 getAttributes().getModifierValue(EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE, SandekInteractionRangeManager.BLOCK_INTERACTION_RANGE_MODIFIER_ID)
                 : 0;
@@ -226,7 +225,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements TickedUs
 
     @ModifyReturnValue(method = "getEntityInteractionRange", at = @At("TAIL"))
     private double sandek$getEntityInteractionRange(double original) {
-
+        if (this.isCreative()) return original;
         double d = getAttributes().hasModifierForAttribute(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE, SandekInteractionRangeManager.ENTITY_INTERACTION_RANGE_MODIFIER_ID) ?
                 getAttributes().getModifierValue(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE, SandekInteractionRangeManager.ENTITY_INTERACTION_RANGE_MODIFIER_ID)
                 : 0;
