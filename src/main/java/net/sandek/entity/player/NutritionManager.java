@@ -60,8 +60,8 @@ public class NutritionManager {
         }
 
         if (glycemia >= 320) {
-            StatusEffectInstance diabetesEffect = new StatusEffectInstance(SandekStatusEffects.DIABETES, 400, 0, false, false, true);
-            if (!player.hasStatusEffect(SandekStatusEffects.DIABETES)) {
+            StatusEffectInstance diabetesEffect = new StatusEffectInstance(SandekStatusEffects.HYPERGLYCEMIA, 400, 0, false, false, true);
+            if (!player.hasStatusEffect(SandekStatusEffects.HYPERGLYCEMIA)) {
                 player.addStatusEffect(diabetesEffect);
             }
         }

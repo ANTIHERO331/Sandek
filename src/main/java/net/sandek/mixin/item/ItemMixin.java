@@ -54,8 +54,8 @@ public abstract class ItemMixin {
     @Redirect(method = "getMaxUseTime", at = @At(value = "INVOKE", target = "Lnet/minecraft/component/type/FoodComponent;getEatTicks()I"))
     private int sandek$checkStatusEffect(FoodComponent instance, @Local(argsOnly = true) LivingEntity user) {
         int i = instance.getEatTicks();
-        if (user.hasStatusEffect(SandekStatusEffects.DIABETES)) {
-            i += 8 * (user.getStatusEffect(SandekStatusEffects.DIABETES).getAmplifier() + 1);
+        if (user.hasStatusEffect(SandekStatusEffects.HYPERGLYCEMIA)) {
+            i += 8 * (user.getStatusEffect(SandekStatusEffects.HYPERGLYCEMIA).getAmplifier() + 1);
         }
         return i;
     }

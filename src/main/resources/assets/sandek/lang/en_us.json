@@ -111,7 +111,7 @@
   "difficulty.enabled.desc.1": "Difficulty setting is Enabled",
   "difficulty.enabled.desc.2": "Command is allowed, you can change difficulty. But to ensure fluent game experience, changing it is still not encouraged.",
   "effect.sandek.dehydration": "Dehydration",
-  "effect.sandek.diabete": "Diabete",
+  "effect.sandek.hyperglycemia": "Hyperglycemia",
   "gamerule.consuming_cooldown": "Consuming Cooldown",
   "gamerule.item_use_cooldown": "Item Using Cooldown",
   "gui.sandek.tooltip.nutrition.cellulose": "Cellulose: %s / %s",

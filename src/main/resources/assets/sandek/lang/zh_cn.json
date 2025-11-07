@@ -111,7 +111,7 @@
   "difficulty.enabled.desc.1": "当前游戏内的难度设置已启用",
   "difficulty.enabled.desc.2": "允许命令已开启，你可以更改难度。但为保证连贯的游戏体验，模组不建议更改它。",
   "effect.sandek.dehydration": "脱水",
-  "effect.sandek.diabete": "高血糖",
+  "effect.sandek.hyperglycemia": "高血糖",
   "gamerule.consuming_cooldown": "物品消耗冷却",
   "gamerule.consuming_cooldown.description": "消耗物品后再次消耗所需要的游戏刻数",
   "gamerule.item_use_cooldown": "物品使用冷却",

@@ -214,7 +214,7 @@ class SandekCNLanguageGen extends FabricLanguageProvider {
         for (int i = 1; i < 20; i++) {
             translationBuilder.add("item.sandek.tooltip.harvest_level." + i, "挖掘等级 " + getRomanNumber(i));
         }
-        translationBuilder.add(SandekStatusEffects.DIABETES.value(), "高血糖");
+        translationBuilder.add(SandekStatusEffects.HYPERGLYCEMIA.value(), "高血糖");
         translationBuilder.add(SandekStatusEffects.DEHYDRATION.value(), "脱水");
     }
 

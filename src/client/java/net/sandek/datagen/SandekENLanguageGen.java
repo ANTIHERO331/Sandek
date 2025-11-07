@@ -213,7 +213,7 @@ class SandekENLanguageGen extends FabricLanguageProvider {
         for (int i = 1; i < 20; i++) {
             translationBuilder.add("item.sandek.tooltip.harvest_level." + i, "Harvest Level " + getRomanNumber(i));
         }
-        translationBuilder.add(SandekStatusEffects.DIABETES.value(), "Diabete");
+        translationBuilder.add(SandekStatusEffects.HYPERGLYCEMIA.value(), "Hyperglycemia");
         translationBuilder.add(SandekStatusEffects.DEHYDRATION.value(), "Dehydration");
     }
 
