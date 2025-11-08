@@ -30,10 +30,13 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Notice: the codes below is adapted from mod EnhancedAI:
+ * Notice: this code below is adapted from mod EnhancedAI.
  * <p>
- *
- * <a href="https://github.com/Insane96/EnhancedAI">EnhancedAI GitHub</a>
+ * According to game test, it will cause severe performance cost.
+ * <p>
+ * This code will be replaced by a more performanced one.
+ * <p>
+ * Code resource: <a href="https://github.com/Insane96/EnhancedAI">EnhancedAI GitHub</a>
  */
 
 public class BreakBlockGoal extends Goal {
